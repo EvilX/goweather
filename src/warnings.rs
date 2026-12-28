@@ -302,7 +302,7 @@ pub fn parse_cap(
     for (i, node) in infos.iter().enumerate() {
         let language = text(*node, "language").unwrap_or_default().to_lowercase();
         // The others would never be shown.
-        if i > 0 && !language.starts_with("ru") && !language.starts_with("en") {
+        if i > 0 && !Lang::ALL.iter().any(|l| language.starts_with(l.code())) {
             continue;
         }
         let part = |name| text(*node, name).unwrap_or_default();
@@ -435,6 +435,10 @@ pub(crate) mod tests {
         assert_eq!(w.texts.len(), 3);
         assert_eq!(w.text(Lang::Ru).language, "ru");
         assert_eq!(w.text(Lang::En).sender, "Deutscher Wetterdienst");
+        // Greek, as in Greece and Cyprus.
+        let greek = parse(&CAP.replace(">fr<", ">el-GR<")).unwrap();
+        assert_eq!(greek.text(Lang::El).language, "el-gr");
+        assert_eq!(w.text(Lang::El).language, "en");
         // Only higher than a kilometre.
         let now = at("2026-12-28T12:00:00Z");
         assert!(!w.concerns(now, Some(340.0)));

@@ -82,7 +82,7 @@ impl Prefs {
             WindUnit::Ms | WindUnit::Kmh => format!("{mm:.1} {}", self.lang.t("mm")),
         };
         match self.lang {
-            Lang::Ru => text.replacen('.', ",", 1),
+            Lang::Ru | Lang::El => text.replacen('.', ",", 1),
             Lang::En => text,
         }
     }
@@ -117,6 +117,8 @@ mod tests {
         assert_eq!(p.precipitation(4.2), "4.2 mm");
         p.lang = Lang::Ru;
         assert_eq!(p.precipitation(4.2), "4,2 мм");
+        p.lang = Lang::El;
+        assert_eq!(p.precipitation(4.2), "4,2 χιλ.");
         assert_eq!(prefs(TempUnit::Celsius, WindUnit::Mph).precipitation(25.4), "1.00 in");
     }
 
@@ -126,6 +128,8 @@ mod tests {
         assert_eq!((p.temperature, p.wind, p.lang), (TempUnit::Celsius, WindUnit::Mph, Lang::En));
         let p = Prefs::from_locales("ru_RU.UTF-8", "ru_RU.UTF-8");
         assert_eq!((p.temperature, p.wind, p.lang), (TempUnit::Celsius, WindUnit::Ms, Lang::Ru));
+        let p = Prefs::from_locales("el_GR.UTF-8", "el_GR.UTF-8");
+        assert_eq!((p.temperature, p.wind, p.lang), (TempUnit::Celsius, WindUnit::Kmh, Lang::El));
         assert_eq!(Prefs::from_locales("C", "C").temperature, TempUnit::Celsius);
     }
 }

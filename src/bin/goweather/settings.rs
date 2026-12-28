@@ -60,8 +60,8 @@ pub fn show(parent: &impl IsA<gtk::Widget>, client: &Rc<Client>) {
     let (client_, settings_) = (client.clone(), settings);
     group.add(&choice(
         l.t("Language"),
-        &[system, "English", "Русский"],
-        &[Lang::En, Lang::Ru],
+        &[system, "English", "Русский", "Ελληνικά"],
+        &Lang::ALL,
         state.settings.lang,
         move |lang| {
             settings_.set(Settings { lang, ..settings_.get() });

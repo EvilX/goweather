@@ -70,7 +70,7 @@ the last data and says when they were received.
 In Europe, GoWeather shows the official warnings of the national weather services, collected by
 [MeteoAlarm](https://meteoalarm.org/): a strip of the level's colour (yellow, orange or red) over the
 forecast, and a mark in the sidebar and in the top bar. A click on the strip unfolds the text of the
-weather service, in Russian or English if there is one. A new warning brings one notification, and
+weather service, in your language or English if there is one. A new warning brings one notification, and
 another one only if its level rises.
 
 - The [feeds](https://feeds.meteoalarm.org/) of the countries of your locations are checked every 5
@@ -90,7 +90,7 @@ from −25 °C. These are not official warnings, so they have no colour and no n
 
 ## Settings
 
-Units and language follow the system. To choose °C or °F, m/s, km/h or mph, English or Russian, open
+Units and language follow the system. To choose °C or °F, m/s, km/h or mph, English, Russian or Greek, open
 **Preferences** in the menu of the window.
 
 Locations and settings are stored in `~/.config/goweather/config.json`:
@@ -138,8 +138,8 @@ dpkg-dev desktop-file-utils appstream` on Ubuntu.
 ./packaging/build-deb.sh  # deb in target/deb, for the Ubuntu it runs on
 ```
 
-`cargo test` runs the tests. Texts are written in English in the code, and the Russian ones are in
-`src/ru.rs`; a test fails if a translation is missing.
+`cargo test` runs the tests. Texts are written in English in the code, and the translations are in
+`src/ru.rs` and `src/el.rs`; a test fails if a translation is missing.
 
 For a new version, change it in `Cargo.toml` and `packaging/goweather.spec`, and add it to the spec's
 `%changelog` and to `data/io.github.evilx.GoWeather.metainfo.xml`. A `v*` tag publishes the

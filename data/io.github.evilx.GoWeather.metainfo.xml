@@ -9,6 +9,7 @@
   </developer>
   <summary>Weather of your locations in the GNOME top bar</summary>
   <summary xml:lang="ru">Погода ваших местоположений в верхней панели GNOME</summary>
+  <summary xml:lang="el">Ο καιρός στις τοποθεσίες σας, στην επάνω γραμμή του GNOME</summary>
   <description>
     <p>
       GoWeather shows the temperature in the top bar, a menu with up to 12 locations and a
@@ -18,15 +19,23 @@
       GoWeather показывает температуру в верхней панели, меню, где может быть до 12 местоположений,
       и окно с подробностями по каждому из них.
     </p>
+    <p xml:lang="el">
+      Το GoWeather δείχνει τη θερμοκρασία στην επάνω γραμμή, ένα μενού με έως 12 τοποθεσίες και ένα
+      παράθυρο με τις λεπτομέρειες για καθεμία.
+    </p>
     <ul>
       <li>The weather now, the next 24 hours and 14 days</li>
       <li xml:lang="ru">Погода сейчас, на ближайшие 24 часа и на 14 дней</li>
+      <li xml:lang="el">Ο καιρός τώρα, τις επόμενες 24 ώρες και για 14 ημέρες</li>
       <li>Sunrise, sunset, moonrise, moonset and the phase of the moon</li>
       <li xml:lang="ru">Восход и заход солнца и луны, фаза луны</li>
+      <li xml:lang="el">Ανατολή και δύση του ήλιου και της σελήνης, φάση της σελήνης</li>
       <li>Official warnings of European weather services, collected by MeteoAlarm, and hints from the forecast everywhere</li>
       <li xml:lang="ru">Официальные предупреждения европейских метеослужб, собранные MeteoAlarm, и подсказки по прогнозу во всём мире</li>
+      <li xml:lang="el">Επίσημες προειδοποιήσεις των ευρωπαϊκών μετεωρολογικών υπηρεσιών από το MeteoAlarm και υποδείξεις από την πρόγνωση παντού</li>
       <li>The last known weather when there is no network</li>
       <li xml:lang="ru">Последние известные данные, когда нет сети</li>
+      <li xml:lang="el">Ο τελευταίος γνωστός καιρός όταν δεν υπάρχει δίκτυο</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.evilx.GoWeather.desktop</launchable>
@@ -43,6 +52,13 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.5" date="2026-12-28">
+      <description>
+        <p>GoWeather speaks Greek.</p>
+        <p xml:lang="ru">Добавлен греческий язык.</p>
+        <p xml:lang="el">Το GoWeather μιλά ελληνικά.</p>
+      </description>
+    </release>
     <release version="1.0.4" date="2026-12-28">
       <description>
         <p>The forecast covers 14 days instead of 10.</p>

@@ -1,5 +1,6 @@
 pub mod api;
 pub mod conditions;
+pub mod el;
 pub mod hints;
 pub mod i18n;
 pub mod meteoalarm;

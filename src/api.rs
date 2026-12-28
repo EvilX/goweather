@@ -63,15 +63,13 @@ pub fn fetch(location: &Location) -> Result<Weather, String> {
 }
 
 /// Finds locations by name. Open-Meteo only matches names in the requested language,
-/// so the language of the alphabet goes first and the other one is the fallback.
+/// so the language of the alphabet goes first and the others are the fallback.
 pub fn search(query: &str) -> Result<Vec<Location>, String> {
     let query = query.trim();
     if query.chars().count() < 2 {
         return Ok(Vec::new());
     }
-    let cyrillic = query.chars().any(|c| ('\u{400}'..='\u{4ff}').contains(&c));
-    let first = if cyrillic { Lang::Ru } else { Lang::En };
-    for lang in [first, first.other()] {
+    for lang in search_order(query) {
         let body = get(SEARCH_URL, &[("name", query), ("count", "10"), ("language", lang.code())])?;
         let found = parse_search(&body)?;
         if !found.is_empty() {
@@ -79,6 +77,20 @@ pub fn search(query: &str) -> Result<Vec<Location>, String> {
         }
     }
     Ok(Vec::new())
+}
+
+fn search_order(query: &str) -> [Lang; 3] {
+    let has = |letters: std::ops::RangeInclusive<char>| query.chars().any(|c| letters.contains(&c));
+    let first = if has('\u{400}'..='\u{4ff}') {
+        Lang::Ru
+    } else if has('\u{370}'..='\u{3ff}') || has('\u{1f00}'..='\u{1fff}') {
+        Lang::El
+    } else {
+        Lang::En
+    };
+    let mut order = Lang::ALL;
+    order.sort_by_key(|l| *l != first);
+    order
 }
 
 /// Describes the point found by the location service. Only coordinates rounded to
@@ -353,6 +365,13 @@ pub(crate) mod tests {
         );
         assert!(parse_reverse(r#"{"error":"Unable to geocode"}"#).is_err());
         assert!(parse_reverse("<html>").is_err());
+    }
+
+    #[test]
+    fn alphabet_chooses_the_first_language() {
+        assert_eq!(search_order("Berlin"), [Lang::En, Lang::Ru, Lang::El]);
+        assert_eq!(search_order("Берлин"), [Lang::Ru, Lang::En, Lang::El]);
+        assert_eq!(search_order("Αθήνα"), [Lang::El, Lang::En, Lang::Ru]);
     }
 
     #[test]

@@ -101,6 +101,9 @@ pub fn today_line(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> Strin
             crate::i18n::Lang::Ru => {
                 format!("{condition} · от {} до {}", prefs.temp(day.min), prefs.temp(day.max))
             }
+            crate::i18n::Lang::El => {
+                format!("{condition} · από {} έως {}", prefs.temp(day.min), prefs.temp(day.max))
+            }
             crate::i18n::Lang::En => {
                 format!("{condition} · {} to {}", prefs.temp(day.min), prefs.temp(day.max))
             }

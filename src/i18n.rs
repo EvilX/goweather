@@ -6,14 +6,18 @@ use serde::{Deserialize, Serialize};
 pub enum Lang {
     Ru,
     En,
+    El,
 }
 
 impl Lang {
+    pub const ALL: [Lang; 3] = [Lang::En, Lang::Ru, Lang::El];
+
     /// Translates an English source text. Untranslated texts stay in English.
     pub fn t(self, text: &'static str) -> &'static str {
         match self {
             Lang::En => text,
             Lang::Ru => crate::ru::translate(text).unwrap_or(text),
+            Lang::El => crate::el::translate(text).unwrap_or(text),
         }
     }
 
@@ -21,23 +25,22 @@ impl Lang {
         match self {
             Lang::Ru => "ru",
             Lang::En => "en",
-        }
-    }
-
-    pub fn other(self) -> Lang {
-        match self {
-            Lang::Ru => Lang::En,
-            Lang::En => Lang::Ru,
+            Lang::El => "el",
         }
     }
 
     pub fn from_locale(locale: &str) -> Lang {
-        if locale.starts_with("ru") { Lang::Ru } else { Lang::En }
+        match locale.get(..2) {
+            Some("ru") => Lang::Ru,
+            Some("el") => Lang::El,
+            _ => Lang::En,
+        }
     }
 
     pub fn weekday(self, date: NaiveDate) -> &'static str {
         let names = match self {
             Lang::Ru => ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+            Lang::El => ["Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ", "Κυρ"],
             Lang::En => ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
         };
         names[date.weekday().num_days_from_monday() as usize]
@@ -45,12 +48,16 @@ impl Lang {
 
     pub fn day_month(self, date: NaiveDate) -> String {
         let names = match self {
-            Lang::Ru => [
-                "янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек",
+            Lang::Ru => {
+                ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"]
+            }
+            Lang::El => [
+                "Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε",
+                "Δεκ",
             ],
-            Lang::En => [
-                "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-            ],
+            Lang::En => {
+                ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+            }
         };
         format!("{} {}", date.day(), names[date.month0() as usize])
     }
@@ -78,12 +85,16 @@ mod tests {
     }
 
     #[test]
-    fn every_text_has_a_russian_translation() {
+    fn every_text_is_translated() {
         let mut found = Vec::new();
         texts(&Path::new(env!("CARGO_MANIFEST_DIR")).join("src"), &mut found);
         assert!(found.len() > 20);
-        let missing: Vec<_> =
-            found.iter().filter(|t| crate::ru::translate(t).is_none()).collect();
-        assert!(missing.is_empty(), "no Russian for {missing:?}");
+        for (name, translate) in [
+            ("Russian", crate::ru::translate as fn(&str) -> Option<&'static str>),
+            ("Greek", crate::el::translate),
+        ] {
+            let missing: Vec<_> = found.iter().filter(|t| translate(t).is_none()).collect();
+            assert!(missing.is_empty(), "no {name} for {missing:?}");
+        }
     }
 }
