@@ -41,10 +41,16 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.1" date="2026-12-28">
+      <description>
+        <p>GoWeather can be installed from dnf and apt repositories. The details of a day stand out from the list.</p>
+        <p xml:lang="ru">GoWeather можно установить из репозиториев dnf и apt. Подробности дня выделены в списке.</p>
+      </description>
+    </release>
     <release version="0.3.0" date="2026-12-28">
       <description>
-        <p>The background of the window shows the weather: clouds, rain, snow, fog, lightning, the sun, the stars and the moon in its phase. The details of a day stand out from the list.</p>
-        <p xml:lang="ru">Фон окна показывает погоду: облака, дождь, снег, туман, молнии, солнце, звёзды и луну в её фазе. Подробности дня выделены в списке.</p>
+        <p>The background of the window shows the weather: clouds, rain, snow, fog, lightning, the sun, the stars and the moon in its phase.</p>
+        <p xml:lang="ru">Фон окна показывает погоду: облака, дождь, снег, туман, молнии, солнце, звёзды и луну в её фазе.</p>
       </description>
     </release>
     <release version="0.2.0" date="2026-12-28">
