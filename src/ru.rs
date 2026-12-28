@@ -72,6 +72,7 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Find my location" => "Определить моё местоположение",
         "Finding your location…" => "Определяем местоположение…",
         "Access to your location is off. Allow it in the system settings, under Privacy." => "Доступ к местоположению выключен. Разрешите его в настройках системы, в разделе конфиденциальности.",
+        "The location service does not respond. Restart it, or log out and back in." => "Служба геолокации не отвечает. Перезапустите её или войдите в систему заново.",
         "Could not find your location. Try searching by name." => "Не удалось определить местоположение. Попробуйте поиск по названию.",
         "Precipitation" => "Осадки",
         "Wind up to" => "Ветер до",

@@ -41,6 +41,12 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.2" date="2026-12-28">
+      <description>
+        <p>When the location service does not respond, GoWeather says so in 5 seconds and suggests what to do.</p>
+        <p xml:lang="ru">Если служба геолокации не отвечает, GoWeather сообщает об этом через 5 секунд и подсказывает, что делать.</p>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-12-28">
       <description>
         <p>GoWeather can be installed from dnf and apt repositories. The details of a day stand out from the list.</p>

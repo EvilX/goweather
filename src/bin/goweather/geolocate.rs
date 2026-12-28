@@ -14,12 +14,17 @@ const PROPERTIES: &str = "org.freedesktop.DBus.Properties";
 /// GCLUE_ACCURACY_LEVEL_NEIGHBORHOOD: enough for weather.
 const ACCURACY: u32 = 5;
 const TIMEOUT: Duration = Duration::from_secs(30);
+/// GeoClue answers the first request at once, unless it waits for a desktop that is not
+/// connected to it. The question to the user comes later, so it is not cut short.
+const FIRST_ANSWER: Duration = Duration::from_secs(5);
 const POLL: Duration = Duration::from_millis(300);
 
 #[derive(Debug)]
 pub enum Failure {
     /// Turned off in the system settings or refused by the user.
     Denied,
+    /// The service is stuck: it does not even start to look.
+    NotResponding,
     Unavailable(String),
 }
 
@@ -84,7 +89,10 @@ async fn property(
 
 async fn request() -> Result<(f64, f64), Failure> {
     let bus = gio::bus_get_future(gio::BusType::System).await?;
-    let reply = call(&bus, "/org/freedesktop/GeoClue2/Manager", MANAGER, "GetClient", None).await?;
+    let first = call(&bus, "/org/freedesktop/GeoClue2/Manager", MANAGER, "GetClient", None);
+    let reply = glib::future_with_timeout(FIRST_ANSWER, first)
+        .await
+        .map_err(|_| Failure::NotResponding)??;
     let path = reply
         .try_child_value(0)
         .and_then(|v| v.str().map(str::to_string))

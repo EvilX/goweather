@@ -4,7 +4,7 @@
 %global uuid goweather@leonid.nasedkin
 
 Name:           goweather
-Version:        1.0.1
+Version:        1.0.2
 Release:        1%{?dist}
 Summary:        Weather of your locations in the GNOME top bar
 # The drizzle and sleet icons contain the cloud of the Adwaita icon theme.
@@ -64,6 +64,9 @@ cargo test --release --offline --locked
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 
 %changelog
+* Mon Dec 28 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.0.2-1
+- Say at once when the location service does not respond
+
 * Mon Dec 28 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.0.1-1
 - Package repositories for dnf and apt
 - The details of a day stand out from the list

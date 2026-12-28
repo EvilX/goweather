@@ -448,7 +448,7 @@ dependencies = [
 
 [[package]]
 name = "goweather"
-version = "1.0.1"
+version = "1.0.2"
 dependencies = [
  "chrono",
  "gio",

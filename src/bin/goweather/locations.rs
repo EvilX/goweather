@@ -256,6 +256,12 @@ impl Locations {
                 Err(Failure::Denied) => this.set_note(Some(l.t(
                     "Access to your location is off. Allow it in the system settings, under Privacy.",
                 ))),
+                Err(Failure::NotResponding) => {
+                    eprintln!("cannot find the location: GeoClue does not respond");
+                    this.set_note(Some(l.t(
+                        "The location service does not respond. Restart it, or log out and back in.",
+                    )));
+                }
                 Err(Failure::Unavailable(e)) => {
                     eprintln!("cannot find the location: {e}");
                     this.set_note(Some(
