@@ -1,0 +1,6 @@
+{
+  "uuid": "goweather@leonid.nasedkin",
+  "name": "GOWeather",
+  "description": "Current weather in the top bar and a menu with your locations. Needs the GoWeather application.",
+  "shell-version": ["50", "51"]
+}

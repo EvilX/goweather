@@ -1,0 +1,17 @@
+.goweather-menu { min-width: 20em; }
+.goweather-card {
+    background-color: rgba(128, 128, 128, 0.16);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin: 3px 6px;
+    spacing: 12px;
+}
+.goweather-card:hover, .goweather-card:focus, .goweather-card:active {
+    background-color: rgba(128, 128, 128, 0.32);
+}
+.goweather-main { padding: 14px; }
+.goweather-text { spacing: 3px; }
+.goweather-title { font-weight: bold; font-size: 1.15em; }
+.goweather-temperature { font-size: 2em; font-weight: 300; }
+.goweather-side { spacing: 8px; }
+.goweather-note { font-size: 0.9em; }

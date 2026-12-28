@@ -1,0 +1,3 @@
+# Homebrew's pkg-config does not see the system GTK, so name the system one.
+[env]
+PKG_CONFIG = "/usr/bin/pkg-config"

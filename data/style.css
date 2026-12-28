@@ -1,0 +1,39 @@
+/* The gradients stay light enough for dark text; the dark theme has deeper ones below. */
+window.sky-clear { background-image: linear-gradient(to bottom, rgba(246, 201, 21, 0.60), rgba(246, 201, 21, 0.00) 75%); }
+window.sky-partly { background-image: linear-gradient(to bottom, rgba(243, 213, 104, 0.45), rgba(243, 213, 104, 0.00) 75%); }
+window.sky-night { background-image: linear-gradient(to bottom, rgba(31, 63, 143, 0.45), rgba(31, 63, 143, 0.00) 75%); }
+window.sky-night-cloudy { background-image: linear-gradient(to bottom, rgba(68, 86, 127, 0.42), rgba(68, 86, 127, 0.00) 75%); }
+window.sky-overcast { background-image: linear-gradient(to bottom, rgba(125, 135, 148, 0.42), rgba(125, 135, 148, 0.00) 75%); }
+window.sky-fog { background-image: linear-gradient(to bottom, rgba(163, 169, 173, 0.40), rgba(163, 169, 173, 0.00) 75%); }
+window.sky-rain { background-image: linear-gradient(to bottom, rgba(74, 109, 148, 0.45), rgba(74, 109, 148, 0.00) 75%); }
+window.sky-snow { background-image: linear-gradient(to bottom, rgba(143, 199, 238, 0.50), rgba(143, 199, 238, 0.00) 75%); }
+window.sky-storm { background-image: linear-gradient(to bottom, rgba(106, 74, 156, 0.45), rgba(106, 74, 156, 0.00) 75%); }
+
+.temperature { font-size: 60pt; font-weight: 200; font-feature-settings: "tnum"; }
+.condition { font-size: 15pt; font-weight: 600; }
+.panel { background-color: alpha(currentColor, 0.06); border-radius: 14px; }
+.panel list, .panel row { background: none; }
+.panel row { border-color: alpha(currentColor, 0.10); }
+.location .remove { opacity: 0; }
+.location:hover .remove, .location:selected .remove, .location:focus-within .remove { opacity: 1; }
+.hour { padding: 10px 6px; min-width: 48px; border-radius: 10px; }
+.hour.now { background-color: alpha(currentColor, 0.08); }
+
+/* Over the picture of the weather, see sky/mod.rs. */
+.scene .panel { background-color: rgba(255, 255, 255, 0.40); }
+.scene .hour.now { background-color: rgba(255, 255, 255, 0.42); }
+.scene .dimmed, .scene headerbar .subtitle { opacity: 0.8; }
+
+@media (prefers-color-scheme: dark) {
+  .scene .panel { background-color: rgba(0, 0, 0, 0.22); }
+  .scene .hour.now { background-color: rgba(255, 255, 255, 0.12); }
+  window.sky-clear { background-image: linear-gradient(to bottom, rgba(229, 165, 10, 0.55), rgba(229, 165, 10, 0.00) 75%); }
+  window.sky-partly { background-image: linear-gradient(to bottom, rgba(181, 138, 36, 0.45), rgba(181, 138, 36, 0.00) 75%); }
+  window.sky-night { background-image: linear-gradient(to bottom, rgba(22, 48, 122, 0.85), rgba(22, 48, 122, 0.00) 75%); }
+  window.sky-night-cloudy { background-image: linear-gradient(to bottom, rgba(43, 58, 99, 0.80), rgba(43, 58, 99, 0.00) 75%); }
+  window.sky-overcast { background-image: linear-gradient(to bottom, rgba(111, 122, 135, 0.50), rgba(111, 122, 135, 0.00) 75%); }
+  window.sky-fog { background-image: linear-gradient(to bottom, rgba(138, 145, 149, 0.42), rgba(138, 145, 149, 0.00) 75%); }
+  window.sky-rain { background-image: linear-gradient(to bottom, rgba(63, 98, 138, 0.65), rgba(63, 98, 138, 0.00) 75%); }
+  window.sky-snow { background-image: linear-gradient(to bottom, rgba(127, 180, 218, 0.45), rgba(127, 180, 218, 0.00) 75%); }
+  window.sky-storm { background-image: linear-gradient(to bottom, rgba(93, 63, 146, 0.70), rgba(93, 63, 146, 0.00) 75%); }
+}

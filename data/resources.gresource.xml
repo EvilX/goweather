@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/evilx/GoWeather">
+    <file>style.css</file>
+    <file>icons/scalable/status/goweather-drizzle-symbolic.svg</file>
+    <file>icons/scalable/status/goweather-sleet-symbolic.svg</file>
+    <file>icons/scalable/status/goweather-moonrise-symbolic.svg</file>
+    <file>icons/scalable/status/goweather-moonset-symbolic.svg</file>
+  </gresource>
+</gresources>

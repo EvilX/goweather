@@ -1,0 +1,169 @@
+//! What the service tells its clients.
+
+use chrono::{DateTime, Local, TimeDelta, Utc};
+use serde::{Deserialize, Serialize};
+
+use crate::model::{Location, Settings, Weather};
+use crate::store::{Store, is_fresh};
+use crate::summary;
+use crate::units::Prefs;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct State {
+    pub settings: Settings,
+    pub prefs: Prefs,
+    pub places: Vec<Place>,
+    pub labels: Labels,
+}
+
+impl State {
+    /// A manual refresh would download nothing.
+    pub fn is_fresh(&self, now: DateTime<Utc>) -> bool {
+        let fresh = |p: &Place| !p.failed && p.weather.as_ref().is_some_and(|w| is_fresh(w, now));
+        self.places.iter().all(fresh)
+    }
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Place {
+    pub location: Location,
+    pub weather: Option<Weather>,
+    /// The last download failed.
+    pub failed: bool,
+    /// Ready texts for the top bar; absent until the first download.
+    pub panel: Option<Panel>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Panel {
+    pub icon: String,
+    pub temperature: String,
+    pub today: String,
+    pub outlook: String,
+    /// Shown when the data is old: "Data from 12:40".
+    pub stale: Option<String>,
+}
+
+/// Texts of the top bar menu that do not depend on the weather.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Labels {
+    /// Absent in the state of a 0.1.0 service that still runs after an update.
+    #[serde(default)]
+    pub add_location: String,
+    pub loading: String,
+    pub no_data: String,
+}
+
+pub fn stale_note(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> Option<String> {
+    if now - weather.fetched < TimeDelta::minutes(30) {
+        return None;
+    }
+    let at = weather.fetched.with_timezone(&Local);
+    let mut text = format!("{} ", prefs.lang.t("Data from"));
+    if at.date_naive() != now.with_timezone(&Local).date_naive() {
+        text += &format!("{}, ", prefs.lang.day_month(at.date_naive()));
+    }
+    Some(text + &at.format("%H:%M").to_string())
+}
+
+/// "Overcast · −4° to 1°"
+pub fn today_line(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> String {
+    let condition = weather.now_at(now).condition.describe(prefs.lang);
+    match weather.today(weather.local_now(now)) {
+        Some(day) => match prefs.lang {
+            crate::i18n::Lang::Ru => {
+                format!("{condition} · от {} до {}", prefs.temp(day.min), prefs.temp(day.max))
+            }
+            crate::i18n::Lang::En => {
+                format!("{condition} · {} to {}", prefs.temp(day.min), prefs.temp(day.max))
+            }
+        },
+        None => condition.to_string(),
+    }
+}
+
+pub fn outlook(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> String {
+    summary::today(weather, weather.now_at(now).condition, weather.local_now(now), prefs.lang)
+}
+
+pub fn build(store: &Store, system: Prefs, now: DateTime<Utc>) -> State {
+    let prefs = store.settings().resolve(system);
+    let panel = |weather: &Weather| {
+        let current = weather.now_at(now);
+        Panel {
+            icon: current.condition.icon(current.is_day).to_string(),
+            temperature: prefs.temp(current.temperature),
+            today: today_line(weather, &prefs, now),
+            outlook: outlook(weather, &prefs, now),
+            stale: stale_note(weather, &prefs, now),
+        }
+    };
+    let places = store
+        .locations()
+        .iter()
+        .map(|location| {
+            let weather = store.weather(&location.id);
+            Place {
+                location: location.clone(),
+                weather: weather.cloned(),
+                failed: store.error(&location.id).is_some(),
+                panel: weather.map(panel),
+            }
+        })
+        .collect();
+    let l = prefs.lang;
+    State {
+        settings: store.settings(),
+        prefs,
+        places,
+        labels: Labels {
+            add_location: l.t("Add a location").into(),
+            loading: l.t("Loading…").into(),
+            no_data: l.t("No data").into(),
+        },
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::api::{parse_forecast, tests::FORECAST};
+    use crate::store::tests::{location, temp_dir};
+
+    #[test]
+    fn labels_of_an_old_service() {
+        let old = r#"{"add_city":"Add a city","loading":"Loading…","no_data":"No data"}"#;
+        assert_eq!(serde_json::from_str::<Labels>(old).unwrap().add_location, "");
+    }
+
+    #[test]
+    fn empty_loading_and_ready() {
+        let dir = temp_dir("state");
+        let mut store = Store::load(&dir, &dir);
+        let system = Prefs::from_locales("ru_RU", "ru_RU");
+        assert!(build(&store, system, Utc::now()).places.is_empty());
+
+        store.add(location(1)).unwrap();
+        assert!(build(&store, system, Utc::now()).places[0].panel.is_none());
+
+        let mut weather = parse_forecast(FORECAST).unwrap();
+        weather.fetched = "2026-12-28T12:00:00Z".parse().unwrap();
+        weather.current.temperature = -2.4;
+        weather.days[0].min = -4.0;
+        weather.days[0].max = 1.0;
+        let fetched = weather.fetched;
+        store.apply_result("1", Ok(weather));
+        let state = build(&store, system, fetched);
+        let panel = state.places[0].panel.clone().unwrap();
+        assert_eq!(panel.temperature, "−2°");
+        assert!(panel.today.ends_with(" · от −4° до 1°"), "{}", panel.today);
+        assert_eq!(panel.stale, None);
+        assert!(state.is_fresh(fetched + TimeDelta::seconds(30)));
+        assert!(!state.is_fresh(fetched + TimeDelta::seconds(60)));
+        let old = build(&store, system, fetched + TimeDelta::minutes(40));
+        assert!(old.places[0].panel.clone().unwrap().stale.unwrap().starts_with("Данные на "));
+
+        let json = serde_json::to_string(&state).unwrap();
+        assert_eq!(serde_json::from_str::<State>(&json).unwrap().places.len(), 1);
+    }
+}

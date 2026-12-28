@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=GoWeather
+Comment=Weather forecast for your locations
+Comment[ru]=Прогноз погоды для ваших местоположений
+Exec=@BIN@/goweather %u
+Icon=io.github.evilx.GoWeather
+Categories=GNOME;GTK;Utility;
+Keywords=weather;forecast;погода;прогноз;
+StartupNotify=true

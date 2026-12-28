@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.evilx.GoWeather</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>GoWeather</name>
+  <developer id="io.github.evilx">
+    <name>Leonid Nasedkin</name>
+  </developer>
+  <summary>Weather of your locations in the GNOME top bar</summary>
+  <summary xml:lang="ru">Погода ваших местоположений в верхней панели GNOME</summary>
+  <description>
+    <p>
+      GoWeather shows the temperature in the top bar, a menu with up to 12 locations and a
+      window with the details of each one.
+    </p>
+    <p xml:lang="ru">
+      GoWeather показывает температуру в верхней панели, меню, где может быть до 12 местоположений,
+      и окно с подробностями по каждому из них.
+    </p>
+    <ul>
+      <li>The weather now, the next 24 hours and 10 days</li>
+      <li xml:lang="ru">Погода сейчас, на ближайшие 24 часа и на 10 дней</li>
+      <li>Sunrise, sunset, moonrise, moonset and the phase of the moon</li>
+      <li xml:lang="ru">Восход и заход солнца и луны, фаза луны</li>
+      <li>The last known weather when there is no network</li>
+      <li xml:lang="ru">Последние известные данные, когда нет сети</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.evilx.GoWeather.desktop</launchable>
+  <url type="homepage">https://github.com/EvilX/goweather</url>
+  <url type="bugtracker">https://github.com/EvilX/goweather/issues</url>
+  <url type="vcs-browser">https://github.com/EvilX/goweather</url>
+  <provides>
+    <binary>goweather</binary>
+  </provides>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.3.0" date="2026-12-28">
+      <description>
+        <p>The background of the window shows the weather: clouds, rain, snow, fog, lightning, the sun, the stars and the moon in its phase.</p>
+        <p xml:lang="ru">Фон окна показывает погоду: облака, дождь, снег, туман, молнии, солнце, звёзды и луну в её фазе.</p>
+      </description>
+    </release>
+    <release version="0.2.0" date="2026-12-28">
+      <description>
+        <p>Locations are listed in a sidebar and can be found through the location service. A click on a day unfolds its details.</p>
+        <p xml:lang="ru">Местоположения перечислены в боковой панели, их можно найти через службу геолокации. Клик по дню раскрывает подробности.</p>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-28">
+      <description>
+        <p>First release.</p>
+        <p xml:lang="ru">Первый выпуск.</p>
+      </description>
+    </release>
+  </releases>
+</component>
