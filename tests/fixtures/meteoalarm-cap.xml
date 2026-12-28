@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<!-- This is a Common Alerting Protocol (CAP) message issued by Germany's National Meteorological Service, Deutscher Wetterdienst (DWD). Visit https://www.dwd.de -->
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.0.276.0.DWD.PVW.1798453260000.5da31076-e1a4-4c41-81f7-712a6642e4c1.MUL</identifier>
+  <sender>opendata@dwd.de</sender>
+  <sent>2026-12-28T11:21:00+01:00</sent>
+  <status>Actual</status>
+  <msgType>Alert</msgType>
+  <source>PVW</source>
+  <scope>Public</scope>
+  <code>id:2.49.0.0.276.0.DWD.PVW.1798453260000.5da31076-e1a4-4c41-81f7-712a6642e4c1</code>
+  <code>MCP:v2.0</code>
+  <info>
+    <language>de-DE</language>
+    <category>Met</category>
+    <event>SCHWERE STURMBÖEN</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <eventCode>
+      <valueName>PROFILE_VERSION</valueName>
+      <value>2.1.14</value>
+    </eventCode>
+    <eventCode>
+      <valueName>LICENSE</valueName>
+      <value>© GeoBasis-DE / BKG 2021 (Daten modifiziert)</value>
+    </eventCode>
+    <eventCode>
+      <valueName>II</valueName>
+      <value>53</value>
+    </eventCode>
+    <eventCode>
+      <valueName>GROUP</valueName>
+      <value>WIND</value>
+    </eventCode>
+    <eventCode>
+      <valueName>AREA_COLOR</valueName>
+      <value>251 140 0</value>
+    </eventCode>
+    <onset>2026-12-29T00:00:00+01:00</onset>
+    <expires>2026-12-30T10:00:00+01:00</expires>
+    <senderName>Deutscher Wetterdienst</senderName>
+    <headline>Amtliche WARNUNG vor SCHWEREN STURMBÖEN</headline>
+    <description>Es treten oberhalb 1000 m schwere Sturmböen mit Geschwindigkeiten zwischen 80 km/h (22 m/s, 44 kn, Bft 9) und 90 km/h (25 m/s, 48 kn, Bft 10) anfangs aus westlicher, später aus südwestlicher Richtung auf.</description>
+    <instruction>Gefahr durch: vereinzelt umstürzende Bäume; herabstürzende Gegenstände. 
+Handlungsempfehlungen: 
+Gerüste und frei stehende Objekte (z.B. Leinwände und Bühnen) sichern; z.B. Zelte und Abdeckungen befestigen, wenn möglich, rechtzeitig abbauen; im Freien auf herabfallende Gegenstände (z.B. große Äste, Dachziegel) achten und ggf. Schutz suchen</instruction>
+    <web>https://dwd.de/warnungen</web>
+    <contact>Deutscher Wetterdienst</contact>
+    <parameter>
+      <valueName>gusts</valueName>
+      <value>80-90 [km/h]</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>subsequent wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>vereinzelt umstürzende Bäume</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>herabstürzende Gegenstände</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>3; orange; Severe</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <area>
+      <areaDesc>Erzgebirgskreis</areaDesc>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>DE343</value>
+      </geocode>
+      <geocode>
+        <valueName>WARNCELLID</valueName>
+        <value>114521000</value>
+      </geocode>
+      <altitude>3280.8399</altitude>
+      <ceiling>9842.5197</ceiling>
+    </area>
+  </info>
+  <info>
+    <language>en</language>
+    <category>Met</category>
+    <event>storm-force gusts</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <eventCode>
+      <valueName>PROFILE_VERSION</valueName>
+      <value>2.1.14</value>
+    </eventCode>
+    <eventCode>
+      <valueName>LICENSE</valueName>
+      <value>© GeoBasis-DE / BKG 2021 (Daten modifiziert)</value>
+    </eventCode>
+    <eventCode>
+      <valueName>II</valueName>
+      <value>53</value>
+    </eventCode>
+    <eventCode>
+      <valueName>GROUP</valueName>
+      <value>WIND</value>
+    </eventCode>
+    <eventCode>
+      <valueName>AREA_COLOR</valueName>
+      <value>251 140 0</value>
+    </eventCode>
+    <onset>2026-12-29T00:00:00+01:00</onset>
+    <expires>2026-12-30T10:00:00+01:00</expires>
+    <senderName>Deutscher Wetterdienst</senderName>
+    <headline>Official WARNING of STORM-FORCE GUSTS</headline>
+    <description>There is a risk of storm-force gusts (level 2 of 4).
+Height range: &gt; 1000 m; Max. gusts: 80-90 km/h; Wind direction: west then south-west</description>
+    <instruction>Hazard(s) caused by: single falling trees; objects falling to the ground. 
+Recommendations for what to do: 
+Secure scaffolding and free-standing objects (e.g. screens and platforms/stages). For example, fasten tents and coverings or, if there is enough time, take them down completely. Watch out for falling objects (e.g. large branches, roof tiles) and seek shelter if possible.</instruction>
+    <web>https://dwd.de/warnungen</web>
+    <contact>Deutscher Wetterdienst</contact>
+    <parameter>
+      <valueName>gusts</valueName>
+      <value>80-90 [km/h]</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>subsequent wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>single falling trees</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>objects falling to the ground</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>3; orange; Severe</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <area>
+      <areaDesc>Erzgebirgskreis</areaDesc>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>DE343</value>
+      </geocode>
+      <geocode>
+        <valueName>WARNCELLID</valueName>
+        <value>114521000</value>
+      </geocode>
+      <altitude>3280.8399</altitude>
+      <ceiling>9842.5197</ceiling>
+    </area>
+  </info>
+  <info>
+    <language>fr</language>
+    <category>Met</category>
+    <event>Rafales de force tempête</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <eventCode>
+      <valueName>PROFILE_VERSION</valueName>
+      <value>2.1.14</value>
+    </eventCode>
+    <eventCode>
+      <valueName>LICENSE</valueName>
+      <value>© GeoBasis-DE / BKG 2021 (Daten modifiziert)</value>
+    </eventCode>
+    <eventCode>
+      <valueName>II</valueName>
+      <value>53</value>
+    </eventCode>
+    <eventCode>
+      <valueName>GROUP</valueName>
+      <value>WIND</value>
+    </eventCode>
+    <eventCode>
+      <valueName>AREA_COLOR</valueName>
+      <value>251 140 0</value>
+    </eventCode>
+    <onset>2026-12-29T00:00:00+01:00</onset>
+    <expires>2026-12-30T10:00:00+01:00</expires>
+    <senderName>Deutscher Wetterdienst</senderName>
+    <headline>ALERTE officielle INTEMPÉRIES PRONONCÉES pour RAFALES DE FORCE TEMPÊTE</headline>
+    <description>Il y a un risque de rafales de force tempête (Niveau 2 sur 4).
+Altitude  : &gt; 1000 m ; Rafale maximale: 80-90 km/h ; Direction du vent  : ouest puis sud-ouest</description>
+    <instruction>Danger en raison de : chute d'arbres survenant par endroits ; chute d'objets. 
+Recommandations d'action : 
+Sécurisez les échafaudages et les objets isolés (écrans, estrades, etc.) ; Fixez p. ex. les tentes et les bâches ou, si possible, démontez-les en temps utile ; Faites attention, à l'extérieur, aux chutes d'objets (p. ex. de grosses branches, de tuiles) et, le cas échéant, mettez-vous à l'abris</instruction>
+    <web>https://dwd.de/warnungen</web>
+    <contact>Deutscher Wetterdienst</contact>
+    <parameter>
+      <valueName>gusts</valueName>
+      <value>80-90 [km/h]</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>subsequent wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>chute d'arbres survenant par endroits</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>chute d'objets</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>3; orange; Severe</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <area>
+      <areaDesc>Erzgebirgskreis</areaDesc>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>DE343</value>
+      </geocode>
+      <geocode>
+        <valueName>WARNCELLID</valueName>
+        <value>114521000</value>
+      </geocode>
+      <altitude>3280.8399</altitude>
+      <ceiling>9842.5197</ceiling>
+    </area>
+  </info>
+  <info>
+    <language>ru</language>
+    <category>Met</category>
+    <event>Шквалы сильного штормового ветра</event>
+    <responseType>Prepare</responseType>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Likely</certainty>
+    <eventCode>
+      <valueName>PROFILE_VERSION</valueName>
+      <value>2.1.14</value>
+    </eventCode>
+    <eventCode>
+      <valueName>LICENSE</valueName>
+      <value>© GeoBasis-DE / BKG 2021 (Daten modifiziert)</value>
+    </eventCode>
+    <eventCode>
+      <valueName>II</valueName>
+      <value>53</value>
+    </eventCode>
+    <eventCode>
+      <valueName>GROUP</valueName>
+      <value>WIND</value>
+    </eventCode>
+    <eventCode>
+      <valueName>AREA_COLOR</valueName>
+      <value>251 140 0</value>
+    </eventCode>
+    <onset>2026-12-29T00:00:00+01:00</onset>
+    <expires>2026-12-30T10:00:00+01:00</expires>
+    <senderName>Deutscher Wetterdienst</senderName>
+    <headline>Официальное предупреждение о значительных погодных явлениях: Шквалы сильного штормового ветра</headline>
+    <description>Существует риск от: Шквалы сильного штормового ветра (уровень 2 из 4).
+Диапазон высот: &gt; 1000 м; Максимальные порывы ветра: 80-90 км / ч; Направление ветра: западное позже юго-западное</description>
+    <instruction>Опасность из-за: отдельных поваленных деревьев; обрушающихся предметов. 
+Поведенческие рекомендации: 
+обеспечить надежность строительных лесов и свободно стоящих объектов (напр., полотен, строительных лесов); укрепить, напр., палатки или защитные покрытия, если возможно, свернуть их своевременно; следить на открытом воздухе за падающими предметами (напр., крупными ветками, черепицей) и, при необходимости, проследовать в укрытие</instruction>
+    <web>https://dwd.de/warnungen</web>
+    <contact>Deutscher Wetterdienst</contact>
+    <parameter>
+      <valueName>gusts</valueName>
+      <value>80-90 [km/h]</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>subsequent wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>west</value>
+    </parameter>
+    <parameter>
+      <valueName>wind direction</valueName>
+      <value>south-west</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>отдельных поваленных деревьев</value>
+    </parameter>
+    <parameter>
+      <valueName>impacts</valueName>
+      <value>обрушающихся предметов</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>3; orange; Severe</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <area>
+      <areaDesc>Erzgebirgskreis</areaDesc>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>DE343</value>
+      </geocode>
+      <geocode>
+        <valueName>WARNCELLID</valueName>
+        <value>114521000</value>
+      </geocode>
+      <altitude>3280.8399</altitude>
+      <ceiling>9842.5197</ceiling>
+    </area>
+  </info>
+</alert>

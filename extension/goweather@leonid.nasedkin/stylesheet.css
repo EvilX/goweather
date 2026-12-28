@@ -14,4 +14,7 @@
 .goweather-title { font-weight: bold; font-size: 1.15em; }
 .goweather-temperature { font-size: 2em; font-weight: 300; }
 .goweather-side { spacing: 8px; }
+.goweather-level-yellow { color: #f8d53a; }
+.goweather-level-orange { color: #ff9526; }
+.goweather-level-red { color: #ff6b6b; }
 .goweather-note { font-size: 0.9em; }

@@ -74,6 +74,15 @@ pub struct Hour {
     pub condition: Condition,
     pub precipitation: Option<f64>,
     pub is_day: bool,
+    /// Strongest gust, m/s.
+    #[serde(default)]
+    pub gust: Option<f64>,
+    /// Millimetres.
+    #[serde(default)]
+    pub rain: Option<f64>,
+    /// Centimetres.
+    #[serde(default)]
+    pub snow: Option<f64>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -108,6 +117,9 @@ pub struct Day {
 pub struct Weather {
     pub fetched: DateTime<Utc>,
     pub utc_offset: i64,
+    /// Metres above the sea.
+    #[serde(default)]
+    pub elevation: Option<f64>,
     pub current: Current,
     pub hours: Vec<Hour>,
     pub days: Vec<Day>,

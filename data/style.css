@@ -21,6 +21,19 @@ window.sky-storm { background-image: linear-gradient(to bottom, rgba(106, 74, 15
 }
 .location .remove { opacity: 0; }
 .location:hover .remove, .location:selected .remove, .location:focus-within .remove { opacity: 1; }
+/* Official warnings: the colours of the levels are the same over any picture. */
+.notice { border-radius: 14px; }
+.notice > button { border-radius: 14px; padding: 10px 14px; color: inherit; }
+.notice .details { padding: 2px 14px 14px 50px; }
+.notice .caption { opacity: 1; }
+.notice link, .notice .details link { color: inherit; }
+.notice.level-yellow { background-color: #f8d53a; color: #241f00; }
+.notice.level-orange { background-color: #ff9526; color: #241000; }
+.notice.level-red { background-color: #b5121e; color: #ffffff; }
+.warning-mark.level-yellow { color: #a87900; }
+.warning-mark.level-orange { color: #c64600; }
+.warning-mark.level-red { color: #c01c28; }
+.hints { padding: 10px 14px; }
 .hour { padding: 10px 6px; min-width: 48px; border-radius: 10px; }
 .hour.now { background-color: alpha(currentColor, 0.08); }
 
@@ -32,6 +45,9 @@ window.sky-storm { background-image: linear-gradient(to bottom, rgba(106, 74, 15
 @media (prefers-color-scheme: dark) {
   .scene .panel { background-color: rgba(0, 0, 0, 0.22); }
   .scene .hour.now { background-color: rgba(255, 255, 255, 0.12); }
+  .warning-mark.level-yellow { color: #f8d53a; }
+  .warning-mark.level-orange { color: #ff9526; }
+  .warning-mark.level-red { color: #ff7b7b; }
   .panel row.details {
     background-color: rgba(0, 0, 0, 0.16);
     box-shadow: inset 0 10px 9px -7px rgba(0, 0, 0, 0.75), inset 0 -10px 9px -7px rgba(0, 0, 0, 0.55);

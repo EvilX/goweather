@@ -37,8 +37,14 @@ export default class GoWeatherExtension extends Extension {
             style_class: 'system-status-icon',
         });
         this._label = new St.Label({y_align: Clutter.ActorAlign.CENTER, visible: false});
+        this._warning = new St.Icon({
+            icon_name: 'dialog-warning-symbolic',
+            style_class: 'system-status-icon',
+            visible: false,
+        });
         box.add_child(this._icon);
         box.add_child(this._label);
+        box.add_child(this._warning);
         this._indicator.add_child(box);
         Main.panel.addToStatusArea(this.uuid, this._indicator);
 
@@ -60,6 +66,7 @@ export default class GoWeatherExtension extends Extension {
         this._indicator = null;
         this._icon = null;
         this._label = null;
+        this._warning = null;
     }
 
     _connectService() {
@@ -116,6 +123,9 @@ export default class GoWeatherExtension extends Extension {
         this._icon.gicon = this._weatherIcon(main?.icon ?? 'weather-few-clouds-symbolic');
         this._label.text = main?.temperature ?? '';
         this._label.visible = Boolean(main);
+        const warning = places[0]?.warnings?.[0];
+        this._warning.visible = Boolean(warning);
+        this._warning.style_class = `system-status-icon goweather-${warning?.class ?? ''}`;
 
         const {menu} = this._indicator;
         menu.removeAll();
@@ -150,6 +160,13 @@ export default class GoWeatherExtension extends Extension {
         return item;
     }
 
+    _warningIcon(warning) {
+        return new St.Icon({
+            icon_name: 'dialog-warning-symbolic',
+            style_class: `popup-menu-icon goweather-${warning.class}`,
+        });
+    }
+
     _placeholder(place, labels) {
         return place.failed ? labels.no_data : labels.loading;
     }
@@ -164,6 +181,15 @@ export default class GoWeatherExtension extends Extension {
             y_align: Clutter.ActorAlign.CENTER,
         });
         text.add_child(this._text(location.name, 'goweather-title'));
+        for (const warning of place.warnings ?? []) {
+            const line = new St.BoxLayout({style_class: 'goweather-side'});
+            line.add_child(this._warningIcon(warning));
+            line.add_child(this._text(`${warning.title}, ${warning.period}`, '', {
+                x_expand: true,
+                y_align: Clutter.ActorAlign.CENTER,
+            }));
+            text.add_child(line);
+        }
         if (panel) {
             text.add_child(this._text(panel.today, ''));
             text.add_child(this._text(panel.outlook, ''));
@@ -194,6 +220,11 @@ export default class GoWeatherExtension extends Extension {
             y_align: Clutter.ActorAlign.CENTER,
         }));
         const side = new St.BoxLayout({style_class: 'goweather-side'});
+        const warning = place.warnings?.[0];
+        if (warning) {
+            side.add_child(this._warningIcon(warning));
+            item.accessible_name = `${location.name}, ${warning.title}, ${warning.period}`;
+        }
         if (panel) {
             side.add_child(new St.Icon({
                 gicon: this._weatherIcon(panel.icon),

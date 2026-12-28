@@ -12,17 +12,21 @@ use crate::model::{Current, Day, Hour, LOCATED_PREFIX, Location, Sun, Weather};
 
 const FORECAST_URL: &str = "https://api.open-meteo.com/v1/forecast";
 const SEARCH_URL: &str = "https://geocoding-api.open-meteo.com/v1/search";
+const PLACE_URL: &str = "https://geocoding-api.open-meteo.com/v1/get";
 const REVERSE_URL: &str = "https://nominatim.openstreetmap.org/reverse";
 const FORECAST_DAYS: &str = "10";
 
-fn get(url: &str, query: &[(&str, &str)]) -> Result<String, String> {
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .timeout_global(Some(Duration::from_secs(15)))
+pub(crate) fn agent(timeout: Duration) -> ureq::Agent {
+    ureq::Agent::config_builder()
+        .timeout_global(Some(timeout))
         // Nominatim refuses clients that do not name themselves.
         .user_agent(concat!("GoWeather/", env!("CARGO_PKG_VERSION")))
         .build()
-        .into();
-    agent
+        .into()
+}
+
+pub(crate) fn get(url: &str, query: &[(&str, &str)]) -> Result<String, String> {
+    agent(Duration::from_secs(15))
         .get(url)
         .query_pairs(query.iter().copied())
         .call()
@@ -40,7 +44,11 @@ pub fn fetch(location: &Location) -> Result<Weather, String> {
                 "current",
                 "temperature_2m,apparent_temperature,relative_humidity_2m,is_day,weather_code,wind_speed_10m",
             ),
-            ("hourly", "temperature_2m,weather_code,precipitation_probability,is_day"),
+            (
+                "hourly",
+                "temperature_2m,weather_code,precipitation_probability,is_day,\
+                 wind_gusts_10m,rain,showers,snowfall",
+            ),
             (
                 "daily",
                 "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,\
@@ -126,9 +134,31 @@ fn parse_reverse(body: &str) -> Result<(String, String, String), String> {
     Ok((name, part(&["state", "region", "county"]), part(&["country"])))
 }
 
+/// Two letters of the country, in upper case.
+pub fn country(location: &Location) -> Result<String, String> {
+    #[derive(Deserialize)]
+    struct Found {
+        country_code: Option<String>,
+        #[serde(default)]
+        address: HashMap<String, String>,
+    }
+    let body = if location.is_located() {
+        let (latitude, longitude) = (location.latitude.to_string(), location.longitude.to_string());
+        let place = [("lat", latitude.as_str()), ("lon", &longitude)];
+        get(REVERSE_URL, &[&place[..], &[("format", "jsonv2"), ("zoom", "3")]].concat())?
+    } else {
+        get(PLACE_URL, &[("id", &location.id)])?
+    };
+    let found: Found = serde_json::from_str(&body).map_err(|e| e.to_string())?;
+    // Places outside of countries, such as Antarctica, have no code.
+    let code = found.country_code.or_else(|| found.address.get("country_code").cloned());
+    Ok(code.unwrap_or_default().to_uppercase())
+}
+
 #[derive(Deserialize)]
 struct RawForecast {
     utc_offset_seconds: i64,
+    elevation: Option<f64>,
     current: RawCurrent,
     hourly: RawHourly,
     daily: RawDaily,
@@ -151,6 +181,14 @@ struct RawHourly {
     weather_code: Vec<Option<u8>>,
     precipitation_probability: Vec<Option<f64>>,
     is_day: Vec<Option<u8>>,
+    #[serde(default)]
+    wind_gusts_10m: Vec<Option<f64>>,
+    #[serde(default)]
+    rain: Vec<Option<f64>>,
+    #[serde(default)]
+    showers: Vec<Option<f64>>,
+    #[serde(default)]
+    snowfall: Vec<Option<f64>>,
 }
 
 #[derive(Deserialize)]
@@ -217,6 +255,12 @@ pub fn parse_forecast(body: &str) -> Result<Weather, String> {
                 condition: Condition::from_wmo(at(&h.weather_code, i)?),
                 precipitation: at(&h.precipitation_probability, i),
                 is_day: at(&h.is_day, i) != Some(0),
+                gust: at(&h.wind_gusts_10m, i),
+                rain: match (at(&h.rain, i), at(&h.showers, i)) {
+                    (None, None) => None,
+                    (rain, showers) => Some(rain.unwrap_or(0.0) + showers.unwrap_or(0.0)),
+                },
+                snow: at(&h.snowfall, i),
             })
         })
         .collect();
@@ -238,7 +282,14 @@ pub fn parse_forecast(body: &str) -> Result<Weather, String> {
             })
         })
         .collect();
-    Ok(Weather { fetched: Utc::now(), utc_offset: raw.utc_offset_seconds, current, hours, days })
+    Ok(Weather {
+        fetched: Utc::now(),
+        utc_offset: raw.utc_offset_seconds,
+        elevation: raw.elevation,
+        current,
+        hours,
+        days,
+    })
 }
 
 #[derive(Deserialize)]

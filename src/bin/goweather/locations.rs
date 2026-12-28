@@ -330,6 +330,13 @@ impl Locations {
         let (client, id_) = (self.client.clone(), id.clone());
         remove.connect_clicked(move |_| client.remove(&id_));
         view.append(&remove);
+        if let Some(warning) = place.warnings.first() {
+            let image = gtk::Image::from_icon_name("dialog-warning-symbolic");
+            image.add_css_class("warning-mark");
+            image.add_css_class(&warning.class);
+            image.set_tooltip_text(Some(&format!("{}, {}", warning.title, warning.period)));
+            view.append(&image);
+        }
         if let Some(panel) = &place.panel {
             let image = gtk::Image::from_icon_name(&panel.icon);
             let condition = place.weather.as_ref().map(|w| w.now_at(Utc::now()).condition);

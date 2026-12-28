@@ -131,7 +131,7 @@ h1 em {
 
 /* Features */
 .features {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
   margin: 56px 0 24px; text-align: left;
 }
 .feature { padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
@@ -265,6 +265,11 @@ footer a { color: var(--muted); }
           <h3 data-i18n="f5">Always recent</h3>
           <p data-i18n="f5_t">Updates every 15 minutes and after sleep. Offline, it shows the last known weather.</p>
         </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></g></svg></div>
+          <h3 data-i18n="f6">Warnings</h3>
+          <p data-i18n="f6_t">Official ones for Europe from <a href="https://meteoalarm.org/">MeteoAlarm</a>, with a notification, and hints from the forecast everywhere.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -317,7 +322,7 @@ sudo apt update &amp;&amp; sudo apt install goweather</code></pre></div>
 
 <footer>
   <div class="wrap">
-    <span data-i18n="foot_l">GoWeather · Apache License 2.0 · Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</span>
+    <span data-i18n="foot_l">GoWeather · Apache License 2.0 · Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Official warnings: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a></span>
     <span data-i18n="foot_r"><a href="https://github.com/EvilX/goweather">Source on GitHub</a> ·
       <a href="https://github.com/EvilX/goweather/issues">Report an issue</a> ·
       <a href="https://github.com/sponsors/EvilX">Sponsor</a></span>
@@ -349,6 +354,8 @@ var T = {
     f4_t: 'Местоположение находит одна кнопка. Без нажатия оно не определяется.',
     f5: 'Всегда свежая',
     f5_t: 'Обновляется каждые 15 минут и после сна. Без сети видны последние известные данные.',
+    f6: 'Предупреждения',
+    f6_t: 'Официальные для Европы от <a href="https://meteoalarm.org/">MeteoAlarm</a>, с уведомлением, и подсказки по прогнозу во всём мире.',
     win_h: 'Окно в погоду',
     win_sub: 'Облака, дождь, снег, туман и молнии, днём солнце, ночью звёзды и луна в её настоящей фазе. Картинка движется, только пока окно активно.',
     alt1: 'Окно: слева местоположения, справа прогноз на фоне неба с облаками',
@@ -362,7 +369,7 @@ var T = {
     last_h: 'Включите',
     last_t: 'Выйдите из сеанса и войдите снова, затем включите расширение в приложении <b>Расширения</b> или командой:',
     linux_note: 'Нужен просто файл? Пакеты RPM и DEB приложены к каждому <a href="https://github.com/EvilX/goweather/releases/latest">выпуску</a>. Сборка из исходников описана в <a href="https://github.com/EvilX/goweather/blob/main/README.ru.md">README</a>.',
-    foot_l: 'GoWeather · Лицензия Apache 2.0 · Данные о погоде: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)',
+    foot_l: 'GoWeather · Лицензия Apache 2.0 · Данные о погоде: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Официальные предупреждения: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a>',
     foot_r: '<a href="https://github.com/EvilX/goweather">Исходники на GitHub</a> · <a href="https://github.com/EvilX/goweather/issues">Сообщить об ошибке</a> · <a href="https://github.com/sponsors/EvilX">Поддержать</a>',
     copy: 'Копировать'
   },
@@ -388,6 +395,8 @@ var T = {
     f4_t: 'Ένα κουμπί βρίσκει την τοποθεσία σας. Δεν αναζητείται ποτέ αν δεν το πατήσετε.',
     f5: 'Πάντα πρόσφατος',
     f5_t: 'Ενημερώνεται κάθε 15 λεπτά και μετά την αναστολή. Χωρίς δίκτυο δείχνει τα τελευταία γνωστά δεδομένα.',
+    f6: 'Προειδοποιήσεις',
+    f6_t: 'Επίσημες για την Ευρώπη από το <a href="https://meteoalarm.org/">MeteoAlarm</a>, με ειδοποίηση, και υποδείξεις από την πρόγνωση παντού.',
     win_h: 'Ένα παράθυρο στον καιρό',
     win_sub: 'Σύννεφα, βροχή, χιόνι, ομίχλη και αστραπές, ο ήλιος την ημέρα, τα αστέρια και η σελήνη στην πραγματική της φάση τη νύχτα. Η εικόνα κινείται μόνο όσο το παράθυρο είναι ενεργό.',
     alt1: 'Το παράθυρο με τις τοποθεσίες αριστερά και την πρόγνωση πάνω σε ουρανό με σύννεφα',
@@ -401,7 +410,7 @@ var T = {
     last_h: 'Ενεργοποίηση',
     last_t: 'Αποσυνδεθείτε και συνδεθείτε ξανά, μετά ενεργοποιήστε την επέκταση στην εφαρμογή <b>Επεκτάσεις</b> ή με μια εντολή:',
     linux_note: 'Θέλετε απλώς ένα αρχείο; Πακέτα RPM και DEB επισυνάπτονται σε κάθε <a href="https://github.com/EvilX/goweather/releases/latest">έκδοση</a>. Η μεταγλώττιση από τον πηγαίο κώδικα περιγράφεται στο <a href="https://github.com/EvilX/goweather#readme">README</a>.',
-    foot_l: 'GoWeather · Άδεια Apache 2.0 · Δεδομένα καιρού: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)',
+    foot_l: 'GoWeather · Άδεια Apache 2.0 · Δεδομένα καιρού: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Επίσημες προειδοποιήσεις: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a>',
     foot_r: '<a href="https://github.com/EvilX/goweather">Πηγαίος κώδικας στο GitHub</a> · <a href="https://github.com/EvilX/goweather/issues">Αναφορά προβλήματος</a> · <a href="https://github.com/sponsors/EvilX">Υποστήριξη</a>',
     copy: 'Αντιγραφή'
   }

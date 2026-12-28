@@ -7,7 +7,10 @@ use std::{fs, io};
 use chrono::{DateTime, TimeDelta, Utc};
 use serde::{Deserialize, Serialize};
 
+use crate::meteoalarm::Place;
 use crate::model::{Location, Settings, Weather};
+use crate::regions::{self, Area};
+use crate::warnings::{Notified, Warning, take_new};
 
 pub const MAX_LOCATIONS: usize = 12;
 /// Manual refreshes ask again only for weather older than this, unless loading failed.
@@ -25,8 +28,19 @@ struct Config {
     settings: Settings,
 }
 
+/// Official warnings and what is needed to find them, by the id of the location.
+#[derive(Default, Serialize, Deserialize)]
+#[serde(default)]
+struct Warnings {
+    areas: HashMap<String, Area>,
+    current: HashMap<String, Vec<Warning>>,
+    notified: HashMap<String, Vec<Notified>>,
+}
+
 pub struct Store {
     config: Config,
+    warnings: Warnings,
+    warnings_file: PathBuf,
     weather: HashMap<String, Weather>,
     errors: HashMap<String, String>,
     /// When updates were last started, successful or not.
@@ -78,8 +92,15 @@ impl Store {
             .ok()
             .and_then(|b| serde_json::from_slice(&b).ok())
             .unwrap_or_default();
+        let warnings_file = cache_dir.join("warnings.json");
+        let warnings = fs::read(&warnings_file)
+            .ok()
+            .and_then(|b| serde_json::from_slice(&b).ok())
+            .unwrap_or_default();
         Store {
             config,
+            warnings,
+            warnings_file,
             weather,
             errors: HashMap::new(),
             attempts: HashMap::new(),
@@ -126,6 +147,10 @@ impl Store {
         self.weather.remove(id);
         self.errors.remove(id);
         self.attempts.remove(id);
+        self.warnings.areas.remove(id);
+        self.warnings.current.remove(id);
+        self.warnings.notified.remove(id);
+        save(&self.warnings_file, &self.warnings);
         save(&self.config_file, &self.config);
         save(&self.cache_file, &self.weather);
     }
@@ -159,6 +184,80 @@ impl Store {
                 self.errors.insert(id.to_string(), error);
             }
         }
+    }
+
+    pub fn area(&self, id: &str) -> Option<&Area> {
+        self.warnings.areas.get(id)
+    }
+
+    pub fn set_area(&mut self, id: &str, area: Area) {
+        if self.position(id).is_some() {
+            self.warnings.areas.insert(id.to_string(), area);
+            save(&self.warnings_file, &self.warnings);
+        }
+    }
+
+    /// Locations in a country that takes part in MeteoAlarm, by the country.
+    pub fn watched(&self) -> HashMap<String, Vec<Place>> {
+        let mut found: HashMap<String, Vec<Place>> = HashMap::new();
+        for l in &self.config.locations {
+            let Some(area) = self.area(&l.id).filter(|a| regions::feed(&a.country).is_some())
+            else {
+                continue;
+            };
+            found.entry(area.country.clone()).or_default().push(Place {
+                id: l.id.clone(),
+                point: (l.longitude, l.latitude),
+                area: area.clone(),
+                known: self.warnings.current.get(&l.id).cloned().unwrap_or_default(),
+            });
+        }
+        found
+    }
+
+    pub fn set_warnings(&mut self, warnings: HashMap<String, Vec<Warning>>) {
+        for (id, new) in warnings {
+            let same = self.warnings.current.get(&id).map_or(new.is_empty(), |old| *old == new);
+            if self.position(&id).is_some() && !same {
+                self.warnings.current.insert(id, new);
+                save(&self.warnings_file, &self.warnings);
+            }
+        }
+    }
+
+    /// Warnings that are not over and concern the height of the location.
+    pub fn warnings(&self, id: &str, now: DateTime<Utc>) -> Vec<Warning> {
+        let elevation = self.weather(id).and_then(|w| w.elevation);
+        let all = self.warnings.current.get(id).into_iter().flatten();
+        all.filter(|w| w.concerns(now, elevation)).cloned().collect()
+    }
+
+    /// Warnings to tell the user about, each only once.
+    pub fn take_notifications(&mut self, now: DateTime<Utc>) -> Vec<(Location, Vec<Warning>)> {
+        let mut found = Vec::new();
+        for location in &self.config.locations {
+            // The forecast brings the height, without it the warning may be for the mountains.
+            if self.weather(&location.id).is_none_or(|w| w.elevation.is_none()) {
+                continue;
+            }
+            let current = self.warnings(&location.id, now);
+            let known = self.warnings.notified.entry(location.id.clone()).or_default();
+            let before = known.clone();
+            let new = take_new(known, &current, now);
+            if *known != before {
+                save(&self.warnings_file, &self.warnings);
+            }
+            if !new.is_empty() {
+                found.push((location.clone(), new));
+            }
+        }
+        found
+    }
+
+    /// The notification was not shown, so the next look tries again.
+    pub fn forget_notifications(&mut self, id: &str) {
+        self.warnings.notified.remove(id);
+        save(&self.warnings_file, &self.warnings);
     }
 
     /// What a manual refresh downloads: everything but the weather received without
@@ -337,6 +436,41 @@ pub(crate) mod tests {
         // The clock was set back.
         assert_eq!(taken(&mut s, t, &[-60]).len(), 1);
         assert!(!s.take_due(t - TimeDelta::minutes(120)).is_empty());
+    }
+
+    #[test]
+    fn warnings_are_kept_and_told_once() {
+        use crate::warnings::{Kind, Level, tests::warning};
+        let (mut s, weather) = loaded("warnings", 2);
+        let now: DateTime<Utc> = "2026-12-28T12:00:00Z".parse().unwrap();
+        for (id, country) in [("1", "DE"), ("2", "US")] {
+            s.set_area(id, Area { country: country.into(), codes: None });
+        }
+        assert_eq!(s.watched().keys().collect::<Vec<_>>(), ["DE"]);
+        let wind =
+            warning(Level::Orange, Kind::Wind, "2026-12-28T10:00:00Z", "2026-12-28T18:00:00Z");
+        let peaks = Warning { kind: Kind::SnowIce, lowest: Some(1000.0), ..wind.clone() };
+        s.set_warnings(HashMap::from([("1".to_string(), vec![wind.clone(), peaks.clone()])]));
+
+        // The height is not known yet: both are shown, none is told about.
+        s.apply_result("1", Ok(Weather { elevation: None, ..weather.clone() }));
+        assert_eq!(s.warnings("1", now).len(), 2);
+        assert!(s.take_notifications(now).is_empty());
+        s.apply_result("1", Ok(Weather { elevation: Some(74.0), ..weather.clone() }));
+        assert_eq!(s.warnings("1", now), std::slice::from_ref(&wind));
+        let told = s.take_notifications(now);
+        assert_eq!((told.len(), told[0].0.id.as_str(), told[0].1.len()), (1, "1", 1));
+
+        // Not again, even after a restart.
+        assert!(s.take_notifications(now).is_empty());
+        let config = s.config_file.parent().unwrap().to_path_buf();
+        let mut s = Store::load(&config, &config);
+        assert_eq!(s.warnings("1", now), [wind]);
+        assert!(s.take_notifications(now).is_empty());
+        s.forget_notifications("1");
+        assert_eq!(s.take_notifications(now).len(), 1);
+        s.remove("1");
+        assert!(s.warnings("1", now).is_empty() && s.area("1").is_none());
     }
 
     #[test]

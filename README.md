@@ -10,6 +10,8 @@ Weather of your locations in the GNOME top bar.
 - The top bar shows the temperature in your default location, and its menu lists up to 12 of them.
 - A click on a location opens a window with the weather now, the next 24 hours, 10 days, the times of
   the sun and the moon and the phase of the moon. A click on a day unfolds its details.
+- Official warnings about dangerous weather in Europe, with a notification, and hints from the
+  forecast everywhere.
 - The background of the window shows the weather. It moves while the window is active, unless
   animations are turned off in the system or there is no graphics acceleration. Without OpenGL there
   is a plain gradient.
@@ -62,6 +64,29 @@ the place. The forecast of every location is requested from Open-Meteo by its co
 The weather is updated every 15 minutes and after sleep, one location a minute. **Refresh** in the
 menu updates all at once, except those loaded without errors less than a minute ago. Without a network, GoWeather keeps showing
 the last data and says when they were received.
+
+## Warnings
+
+In Europe, GoWeather shows the official warnings of the national weather services, collected by
+[MeteoAlarm](https://meteoalarm.org/): a strip of the level's colour (yellow, orange or red) over the
+forecast, and a mark in the sidebar and in the top bar. A click on the strip unfolds the text of the
+weather service, in Russian or English if there is one. A new warning brings one notification, and
+another one only if its level rises.
+
+- The [feeds](https://feeds.meteoalarm.org/) of the countries of your locations are checked every 5
+  minutes. MeteoAlarm covers 39 countries, Israel and Ukraine among them, but not Russia or Turkey.
+- To tell which area a location is in, the service finds out its country from Open-Meteo or Nominatim
+  and downloads the [borders of the areas](https://gitlab.com/meteoalarm-pm-group/documents) once
+  (31 MB, not over a metered connection).
+- The borders have no areas on land for Latvia, Luxembourg and Switzerland, so warnings there may be
+  missing.
+
+Time delays between GoWeather and [www.meteoalarm.org](https://meteoalarm.org/) are possible. For the
+most up-to-date information, please refer to that site.
+
+Everywhere in the world, GoWeather also gives hints from the forecast for the next 24 hours: gusts
+from 17 m/s, 30 mm of rain, 10 cm of snow, thunderstorms, freezing rain, heat from 35 °C and frost
+from −25 °C. These are not official warnings, so they have no colour and no notifications.
 
 ## Settings
 
@@ -126,7 +151,9 @@ Copyright 2026 Leonid Nasedkin.
 
 Licensed under [Apache 2.0](LICENSE).
 
-Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Names of the places found by
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Official warnings: EUMETNET –
+[MeteoAlarm](https://meteoalarm.org/) ([terms](https://meteoalarm.org/en/live/page/terms-and-conditions),
+equivalent to CC BY 4.0 with additional requirements). Names of the places found by
 the location service © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors. The drizzle and sleet icons
 contain the cloud from the [Adwaita icon theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme)
 (CC BY-SA 3.0 or LGPL 3).

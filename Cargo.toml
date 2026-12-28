@@ -1,6 +1,6 @@
 [package]
 name = "goweather"
-version = "1.0.2"
+version = "1.0.3"
 authors = ["Leonid Nasedkin"]
 license = "Apache-2.0"
 repository = "https://github.com/EvilX/goweather"
@@ -20,6 +20,7 @@ serde_json = "1"
 ureq = "3"
 glow = "0.18"
 libloading = "0.9"
+roxmltree = "0.21.3"
 
 [build-dependencies]
 glib-build-tools = "0.22"

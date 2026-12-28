@@ -3,10 +3,12 @@
 use chrono::{DateTime, Local, TimeDelta, Utc};
 use serde::{Deserialize, Serialize};
 
+use crate::hints::hints;
 use crate::model::{Location, Settings, Weather};
 use crate::store::{Store, is_fresh};
 use crate::summary;
 use crate::units::Prefs;
+use crate::warnings::{Level, Warning};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct State {
@@ -32,6 +34,31 @@ pub struct Place {
     pub failed: bool,
     /// Ready texts for the top bar; absent until the first download.
     pub panel: Option<Panel>,
+    /// Official warnings, the most dangerous first. This and the next one are absent in
+    /// the state of an older service that still runs after an update.
+    #[serde(default)]
+    pub warnings: Vec<Notice>,
+    /// What the forecast itself warns about.
+    #[serde(default)]
+    pub hints: Vec<String>,
+}
+
+/// An official warning in ready texts.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Notice {
+    pub id: String,
+    pub level: Level,
+    /// CSS class of the level.
+    pub class: String,
+    /// "Orange level: wind"
+    pub title: String,
+    /// "until 23:00"
+    pub period: String,
+    pub headline: String,
+    /// The words of the weather service.
+    pub text: String,
+    /// "Deutscher Wetterdienst, issued 28 Dec, 11:21"
+    pub source: String,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -86,6 +113,24 @@ pub fn outlook(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> String {
     summary::today(weather, weather.now_at(now).condition, weather.local_now(now), prefs.lang)
 }
 
+fn notice(warning: &Warning, weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> Notice {
+    let l = prefs.lang;
+    let text = warning.text(l);
+    let sent = weather.local_now(warning.sent);
+    let sent = format!("{} {}, {}", l.t("issued"), l.day_month(sent.date()), sent.format("%H:%M"));
+    let parts = [text.description, text.instruction];
+    Notice {
+        id: warning.url.clone(),
+        level: warning.level,
+        class: warning.level.class().into(),
+        title: warning.title(l),
+        period: warning.period(l, weather.utc_offset, now),
+        headline: text.headline,
+        text: parts.iter().filter(|p| !p.is_empty()).cloned().collect::<Vec<_>>().join("\n\n"),
+        source: if text.sender.is_empty() { sent } else { format!("{}, {sent}", text.sender) },
+    }
+}
+
 pub fn build(store: &Store, system: Prefs, now: DateTime<Utc>) -> State {
     let prefs = store.settings().resolve(system);
     let panel = |weather: &Weather| {
@@ -103,11 +148,17 @@ pub fn build(store: &Store, system: Prefs, now: DateTime<Utc>) -> State {
         .iter()
         .map(|location| {
             let weather = store.weather(&location.id);
+            let warnings = store.warnings(&location.id, now);
+            let kinds: Vec<_> = warnings.iter().map(|w| w.kind).collect();
             Place {
                 location: location.clone(),
                 weather: weather.cloned(),
                 failed: store.error(&location.id).is_some(),
                 panel: weather.map(panel),
+                warnings: weather
+                    .map(|w| warnings.iter().map(|x| notice(x, w, &prefs, now)).collect())
+                    .unwrap_or_default(),
+                hints: weather.map(|w| hints(w, &prefs, now, &kinds)).unwrap_or_default(),
             }
         })
         .collect();

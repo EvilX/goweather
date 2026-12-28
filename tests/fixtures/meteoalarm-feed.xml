@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <link type="application/atom+xml" rel="self" href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-germany"/>
+  <link type="text/html" rel="alternate" href="https://meteoalarm.org"/>
+  <rights>Copyright © 2026 MeteoAlarm.Org. Licensed under terms equivalent to CC BY 4.0, with additional requirements for redistributing outlined in our Terms and Conditions.</rights>
+  <generator>MeteoAlarm Producer Server</generator>
+  <logo>https://feeds.meteoalarm.org/images/logo.svg</logo>
+  <author>
+    <name>meteoalarm.org</name>
+    <uri>https://meteoalarm.org</uri>
+    <email>meteoalarm@geosphere.at</email>
+  </author>
+  <id>tag:meteoalarm.org,2021-02-19:DE</id>
+  <title>MeteoAlarm - Alerting Europe for Extreme Weather</title>
+  <updated>2026-12-28T19:05:28.404742Z</updated>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>DE281</value>
+    </cap:geocode>
+    <link title="Kreis Waldshut" href="https://meteoalarm.org?geocode=EMMA_ID:DE281" hreflang="en"/>
+    <cap:areaDesc>Kreis Waldshut</cap:areaDesc>
+    <cap:event>gale-force gusts</cap:event>
+    <cap:sent>2026-12-28T18:42:00+00:00</cap:sent>
+    <cap:expires>2026-12-28T18:42:00+00:00</cap:expires>
+    <cap:onset>2026-12-27T23:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Immediate</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.276.0.DWD.PVW.1798483320000.04636318-63e5-4393-98e6-08960735428d.MUL</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-germany/ab81459f-0e67-4666-afa7-fbb4c8158cb8"/>
+    <link title="Germany" rel="related" href="https://meteoalarm.org?region=DE" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-28T18:42:00Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-germany/ab81459f-0e67-4666-afa7-fbb4c8158cb8?index_info=1&amp;index_area=6&amp;index_geocode=0</id>
+    <title>Orange Wind Warning issued for Germany - Kreis Waldshut</title>
+    <updated>2026-12-28T18:42:00Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>NUTS2</valueName>
+      <value>HU31</value>
+    </cap:geocode>
+    <link title="Northern Hungary" href="https://meteoalarm.org?geocode=EMMA_ID:HU007" hreflang="en"/>
+    <cap:areaDesc>Northern Hungary</cap:areaDesc>
+    <cap:event>yellow snow-ice warning</cap:event>
+    <cap:sent>2026-12-28T08:08:20+00:00</cap:sent>
+    <cap:expires>2026-12-29T22:59:59+00:00</cap:expires>
+    <cap:effective>2026-12-28T08:08:20+00:00</cap:effective>
+    <cap:onset>2026-12-28T23:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.348.0.HU.261228080820.513_9513_110636</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-hungary/c14ae16a-f90a-49c9-a187-9bba6cd77d84"/>
+    <link title="Hungary" rel="related" href="https://meteoalarm.org?region=HU" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-28T08:08:20Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-hungary/c14ae16a-f90a-49c9-a187-9bba6cd77d84?index_info=1&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Snow-ice Warning issued for Hungary - Northern Hungary</title>
+    <updated>2026-12-28T08:08:20Z</updated>
+  </entry>
+  <entry>
+    <cap:polygon>62.9098,6.4757 62.909716,6.475455 62.9098,6.4753 62.909842,6.475423 62.921072,6.454767 62.847721,6.231332 62.84766,6.23117 62.847585,6.231013 62.702674,5.959847 62.70266,5.959819 62.611002,5.774338 62.479345,5.504358 62.479323,5.504308 62.360463,5.222473 62.351,5.2447 62.351,5.2447 62.2653,5.446 62.3503,5.5728 62.4798,5.9487 62.5772,6.0692 62.638,6.1522 62.6852,6.2533 62.7767,6.4592 62.8382,6.6072 62.9098,6.4757 62.9098,6.4757</cap:polygon>
+    <link title="Stad - Ona" href="https://meteoalarm.org?polygon=f65540e1-4f14-402d-8b1a-7a4d8aee500f,1,0,1" hreflang="en"/>
+    <cap:areaDesc>Stad - Ona</cap:areaDesc>
+    <cap:event>Gale</cap:event>
+    <cap:sent>2026-12-28T15:22:36+00:00</cap:sent>
+    <cap:expires>2026-12-29T12:00:00+00:00</cap:expires>
+    <cap:onset>2026-12-28T12:00:00+00:00</cap:onset>
+    <cap:certainty>Likely</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Future</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.1.578.0.20261228151852.067</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-norway/f65540e1-4f14-402d-8b1a-7a4d8aee500f"/>
+    <link title="Norway" rel="related" href="https://meteoalarm.org?region=NO" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-28T15:22:36Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-norway/f65540e1-4f14-402d-8b1a-7a4d8aee500f?index_info=1&amp;index_area=0&amp;index_polygon=1</id>
+    <title>Yellow Wind Warning issued for Norway - Stad - Ona</title>
+    <updated>2026-12-28T15:22:36Z</updated>
+  </entry>
+</feed>

@@ -10,7 +10,7 @@ use goweather::{APP_ID, LOCATION_URI};
 use gtk::{gio, glib};
 
 use crate::client::Client;
-use crate::forecast::{self, OpenDay};
+use crate::forecast::{self, OpenDay, OpenNotices};
 use crate::locations::Locations;
 use crate::settings;
 use crate::sky::{Sky, View};
@@ -31,6 +31,7 @@ pub struct Window {
     /// Location on screen; empty means the default one.
     selected: RefCell<String>,
     open_day: OpenDay,
+    open_notices: OpenNotices,
     locations: Rc<Locations>,
     /// The welcome page is shown.
     welcome: Cell<bool>,
@@ -116,6 +117,7 @@ impl Window {
                 hours: RefCell::default(),
                 selected: RefCell::default(),
                 open_day: OpenDay::default(),
+                open_notices: OpenNotices::default(),
                 locations,
                 welcome: Cell::new(false),
                 lang: Cell::new(None),
@@ -209,6 +211,8 @@ impl Window {
             .license(glib::markup_escape_text(&unwrapped(include_str!("../../../LICENSE"))))
             .build();
         dialog.add_link(l.t("Weather data by Open-Meteo.com"), "https://open-meteo.com/");
+        dialog
+            .add_link(l.t("Official warnings by EUMETNET – MeteoAlarm"), "https://meteoalarm.org/");
         dialog.present(Some(&self.window));
     }
 
@@ -306,7 +310,7 @@ impl Window {
         }));
 
         let (page, hours) =
-            forecast::view(&place.location, weather, &state.prefs, now, &self.open_day);
+            forecast::view(place, weather, &state.prefs, now, &self.open_day, &self.open_notices);
         let clamp = adw::Clamp::builder()
             .maximum_size(640)
             .margin_top(6)

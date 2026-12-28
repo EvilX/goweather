@@ -1,11 +1,12 @@
 //! Widgets that show the forecast of one location.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::rc::Rc;
 
 use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
 use goweather::model::{Current, Day, Hour, Location, Sun, Weather, moon_illumination, moon_name};
-use goweather::state::{outlook, today_line};
+use goweather::state::{Notice, Place, outlook, today_line};
 use goweather::units::Prefs;
 use gtk::prelude::*;
 
@@ -16,17 +17,32 @@ const HOURS: usize = 24;
 /// The day whose details are unfolded.
 pub type OpenDay = Rc<Cell<Option<NaiveDate>>>;
 
+/// Ids of the warnings whose details are unfolded.
+pub type OpenNotices = Rc<RefCell<HashSet<String>>>;
+
 /// Returns the page and its strip of hours, whose position the window keeps.
 pub fn view(
-    location: &Location,
+    place: &Place,
     weather: &Weather,
     prefs: &Prefs,
     now: DateTime<Utc>,
     open: &OpenDay,
+    open_notices: &OpenNotices,
 ) -> (gtk::Box, gtk::ScrolledWindow) {
+    let location = &place.location;
     let local = weather.local_now(now);
     let current = weather.now_at(now);
     let page = column(18);
+    if !place.warnings.is_empty() {
+        let warnings = column(6);
+        for warning in &place.warnings {
+            warnings.append(&notice(warning, prefs, open_notices));
+        }
+        page.append(&warnings);
+    }
+    if !place.hints.is_empty() {
+        page.append(&hints(&place.hints, prefs));
+    }
     page.append(&summary(weather, &current, prefs, now));
     if let Some(day) = weather.today(local) {
         let panel = sky(location, day, prefs);
@@ -39,6 +55,87 @@ pub fn view(
     page.append(&daily(location, weather, local, prefs, open));
     page.append(&sources(location, prefs));
     (page, hours)
+}
+
+/// An official warning: a coloured strip that unfolds the words of the weather service.
+fn notice(warning: &Notice, prefs: &Prefs, open: &OpenNotices) -> gtk::Box {
+    let l = prefs.lang;
+    let is_open = open.borrow().contains(&warning.id);
+    let strip = row(12);
+    strip.append(&icon("dialog-warning-symbolic", 24));
+    let texts = column(2);
+    texts.set_hexpand(true);
+    for (text, class) in [(&warning.title, "heading"), (&warning.period, "caption")] {
+        let label = left(text, &[class]);
+        texts.append(&label);
+    }
+    strip.append(&texts);
+    let arrow_name = |open| if open { "pan-up-symbolic" } else { "pan-down-symbolic" };
+    let arrow = icon(arrow_name(is_open), 16);
+    strip.append(&arrow);
+    let button = gtk::Button::builder()
+        .child(&strip)
+        .tooltip_text(l.t("Show the details"))
+        .css_classes(["flat"])
+        .build();
+
+    let details = column(8);
+    details.add_css_class("details");
+    if !warning.headline.is_empty() {
+        details.append(&left(&warning.headline, &["heading"]));
+    }
+    if !warning.text.is_empty() {
+        let text = left(&warning.text, &[]);
+        text.set_selectable(true);
+        details.append(&text);
+    }
+    let source = left("", &["caption"]);
+    // The terms of MeteoAlarm demand the source, the time of issue, the link and these
+    // very words about delays.
+    source.set_markup(&format!(
+        "{}: EUMETNET – MeteoAlarm, {}\n\
+         Time delays between this website and the \
+         <a href=\"https://meteoalarm.org/\">www.meteoalarm.org</a> website are possible. For the \
+         most up-to-date awareness information as published by the participating National \
+         Meteorological and Hydrological Services, please refer to \
+         <a href=\"https://meteoalarm.org/\">www.meteoalarm.org</a>.",
+        l.t("Source"),
+        glib::markup_escape_text(&warning.source)
+    ));
+    details.append(&source);
+    let revealer = gtk::Revealer::builder().child(&details).reveal_child(is_open).build();
+    let (id, open_, revealer_) = (warning.id.clone(), open.clone(), revealer.clone());
+    button.connect_clicked(move |_| {
+        let open = !revealer_.reveals_child();
+        revealer_.set_reveal_child(open);
+        arrow.set_icon_name(Some(arrow_name(open)));
+        if open {
+            open_.borrow_mut().insert(id.clone());
+        } else {
+            open_.borrow_mut().remove(&id);
+        }
+    });
+
+    let view = column(0);
+    view.set_css_classes(&["notice", &warning.class]);
+    view.set_overflow(gtk::Overflow::Hidden);
+    view.append(&button);
+    view.append(&revealer);
+    view
+}
+
+/// Hints have no colour of a level, for nobody to take them for official warnings.
+fn hints(texts: &[String], prefs: &Prefs) -> gtk::Box {
+    let view = row(12);
+    view.set_css_classes(&["panel", "hints"]);
+    view.append(&icon("dialog-information-symbolic", 24));
+    let lines = column(2);
+    for text in texts {
+        lines.append(&left(text, &["heading"]));
+    }
+    lines.append(&left(prefs.lang.t("By the forecast for 24 hours"), &["caption", "dimmed"]));
+    view.append(&lines);
+    view
 }
 
 /// The terms of the data providers ask to name them next to the data.
@@ -80,6 +177,13 @@ fn wrapped(text: &str, classes: &[&str]) -> gtk::Label {
     let label = label(text, classes);
     label.set_wrap(true);
     label.set_justify(gtk::Justification::Center);
+    label
+}
+
+fn left(text: &str, classes: &[&str]) -> gtk::Label {
+    let label = label(text, classes);
+    label.set_wrap(true);
+    label.set_xalign(0.0);
     label
 }
 
