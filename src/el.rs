@@ -110,6 +110,11 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Source" => "Πηγή",
         "issued" => "εκδόθηκε",
         "Show the details" => "Εμφάνιση λεπτομερειών",
+        "Update the weather" => "Ενημέρωση του καιρού",
+        "Official warnings are checked every 5 minutes" => "Οι επίσημες προειδοποιήσεις ελέγχονται κάθε 5 λεπτά",
+        "Every 15 minutes" => "Κάθε 15 λεπτά",
+        "Every 30 minutes" => "Κάθε 30 λεπτά",
+        "Every hour" => "Κάθε ώρα",
         _ => return None,
     })
 }

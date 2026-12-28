@@ -293,7 +293,7 @@ impl Window {
             }
             return;
         };
-        let stale = stale_note(weather, &state.prefs, now);
+        let stale = stale_note(weather, &state.prefs, now, state.settings.update_interval());
         self.banner.set_revealed(stale.is_some());
         if let Some(text) = stale {
             self.banner.set_title(&text);

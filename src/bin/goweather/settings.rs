@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use adw::prelude::*;
 use goweather::i18n::Lang;
-use goweather::model::Settings;
+use goweather::model::{Settings, UPDATE_MINUTES};
 use goweather::units::{TempUnit, WindUnit};
 
 use crate::client::Client;
@@ -57,7 +57,7 @@ pub fn show(parent: &impl IsA<gtk::Widget>, client: &Rc<Client>) {
             client_.set_settings(&settings_.get());
         },
     ));
-    let (client_, settings_) = (client.clone(), settings);
+    let (client_, settings_) = (client.clone(), settings.clone());
     group.add(&choice(
         l.t("Language"),
         &[system, "English", "Русский", "Ελληνικά"],
@@ -69,8 +69,31 @@ pub fn show(parent: &impl IsA<gtk::Widget>, client: &Rc<Client>) {
         },
     ));
 
+    let updates = adw::PreferencesGroup::builder()
+        .description(l.t("Official warnings are checked every 5 minutes"))
+        .build();
+    let interval = state.settings.update_interval().num_minutes();
+    let row = adw::ComboRow::builder()
+        .title(l.t("Update the weather"))
+        .model(&gtk::StringList::new(&[
+            l.t("Every 15 minutes"),
+            l.t("Every 30 minutes"),
+            l.t("Every hour"),
+        ]))
+        .selected(UPDATE_MINUTES.iter().position(|m| i64::from(*m) == interval).unwrap_or(0) as u32)
+        .build();
+    let client = client.clone();
+    row.connect_selected_notify(move |row| {
+        if let Some(update_minutes) = UPDATE_MINUTES.get(row.selected() as usize) {
+            settings.set(Settings { update_minutes: *update_minutes, ..settings.get() });
+            client.set_settings(&settings.get());
+        }
+    });
+    updates.add(&row);
+
     let page = adw::PreferencesPage::new();
     page.add(&group);
+    page.add(&updates);
     let dialog = adw::PreferencesDialog::builder().title(l.t("Preferences")).build();
     dialog.add(&page);
     dialog.present(Some(parent));

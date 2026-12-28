@@ -52,6 +52,13 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.6" date="2026-12-28">
+      <description>
+        <p>The preferences let you choose how often the weather is updated: every 15 minutes, 30 minutes or hour. The default is 30 minutes.</p>
+        <p xml:lang="ru">В настройках можно выбрать, как часто обновлять погоду: каждые 15 минут, 30 минут или каждый час. По умолчанию — 30 минут.</p>
+        <p xml:lang="el">Στις προτιμήσεις μπορείτε να επιλέξετε πόσο συχνά ενημερώνεται ο καιρός: κάθε 15 λεπτά, 30 λεπτά ή κάθε ώρα. Η προεπιλογή είναι 30 λεπτά.</p>
+      </description>
+    </release>
     <release version="1.0.5" date="2026-12-28">
       <description>
         <p>GoWeather speaks Greek.</p>

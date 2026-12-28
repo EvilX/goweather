@@ -15,7 +15,6 @@ use crate::warnings::{Notified, Warning, take_new};
 pub const MAX_LOCATIONS: usize = 12;
 /// Manual refreshes ask again only for weather older than this, unless loading failed.
 const FRESH: TimeDelta = TimeDelta::minutes(1);
-const REFRESH_MINUTES: i64 = 15;
 /// Updates of different locations are a minute apart.
 const SPACING: TimeDelta = TimeDelta::minutes(1);
 /// Timers are not exact: without this an update would slip to the next minute.
@@ -276,7 +275,7 @@ impl Store {
         // A negative time means the clock was set back.
         let passed =
             |since: DateTime<Utc>, wait: TimeDelta| now - since >= wait - TOLERANCE || now < since;
-        let interval = TimeDelta::minutes(REFRESH_MINUTES);
+        let interval = self.config.settings.update_interval();
         let locations = &self.config.locations;
         let mut due: Vec<Location> =
             locations.iter().filter(|l| !self.weather.contains_key(&l.id)).cloned().collect();
@@ -370,6 +369,7 @@ pub(crate) mod tests {
     fn loaded(name: &str, count: usize) -> (Store, Weather) {
         let dir = temp_dir(name);
         let mut s = Store::load(&dir, &dir);
+        s.set_settings(Settings { update_minutes: 15, ..Settings::default() });
         let weather = parse_forecast(FORECAST).unwrap();
         for i in 1..=count {
             s.add(location(i)).unwrap();
@@ -402,6 +402,16 @@ pub(crate) mod tests {
         s.apply_result("2", Ok(Weather { fetched: t + TimeDelta::minutes(16), ..weather.clone() }));
         s.apply_result("3", Ok(Weather { fetched: t + TimeDelta::minutes(17), ..weather }));
         assert_eq!(taken(&mut s, t, &[29, 30, 31, 32]), ["", "1", "2", "3"]);
+    }
+
+    #[test]
+    fn interval_comes_from_the_settings() {
+        let (mut s, weather) = loaded("interval", 1);
+        s.set_settings(Settings::default());
+        assert_eq!(taken(&mut s, weather.fetched, &[15, 29, 30]), ["", "", "1"]);
+        let (mut s, weather) = loaded("interval-hour", 1);
+        s.set_settings(Settings { update_minutes: 60, ..Settings::default() });
+        assert_eq!(taken(&mut s, weather.fetched, &[30, 59, 60]), ["", "", "1"]);
     }
 
     #[test]

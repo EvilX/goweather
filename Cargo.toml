@@ -1,6 +1,6 @@
 [package]
 name = "goweather"
-version = "1.0.5"
+version = "1.0.6"
 authors = ["Leonid Nasedkin"]
 license = "Apache-2.0"
 repository = "https://github.com/EvilX/goweather"

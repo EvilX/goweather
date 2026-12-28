@@ -110,6 +110,11 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Source" => "Источник",
         "issued" => "выпущено",
         "Show the details" => "Показать подробности",
+        "Update the weather" => "Обновлять погоду",
+        "Official warnings are checked every 5 minutes" => "Официальные предупреждения проверяются каждые 5 минут",
+        "Every 15 minutes" => "Каждые 15 минут",
+        "Every 30 minutes" => "Каждые 30 минут",
+        "Every hour" => "Каждый час",
         _ => return None,
     })
 }

@@ -81,8 +81,15 @@ pub struct Labels {
     pub no_data: String,
 }
 
-pub fn stale_note(weather: &Weather, prefs: &Prefs, now: DateTime<Utc>) -> Option<String> {
-    if now - weather.fetched < TimeDelta::minutes(30) {
+/// `interval` is the time between updates.
+pub fn stale_note(
+    weather: &Weather,
+    prefs: &Prefs,
+    now: DateTime<Utc>,
+    interval: TimeDelta,
+) -> Option<String> {
+    // The rest is for a retry and for the other locations, which update first.
+    if now - weather.fetched < interval + TimeDelta::minutes(15) {
         return None;
     }
     let at = weather.fetched.with_timezone(&Local);
@@ -143,7 +150,7 @@ pub fn build(store: &Store, system: Prefs, now: DateTime<Utc>) -> State {
             temperature: prefs.temp(current.temperature),
             today: today_line(weather, &prefs, now),
             outlook: outlook(weather, &prefs, now),
-            stale: stale_note(weather, &prefs, now),
+            stale: stale_note(weather, &prefs, now, store.settings().update_interval()),
         }
     };
     let places = store
@@ -214,7 +221,9 @@ mod tests {
         assert_eq!(panel.stale, None);
         assert!(state.is_fresh(fetched + TimeDelta::seconds(30)));
         assert!(!state.is_fresh(fetched + TimeDelta::seconds(60)));
-        let old = build(&store, system, fetched + TimeDelta::minutes(40));
+        let on_time = build(&store, system, fetched + TimeDelta::minutes(40));
+        assert_eq!(on_time.places[0].panel.clone().unwrap().stale, None);
+        let old = build(&store, system, fetched + TimeDelta::minutes(50));
         assert!(old.places[0].panel.clone().unwrap().stale.unwrap().starts_with("Данные на "));
 
         let json = serde_json::to_string(&state).unwrap();

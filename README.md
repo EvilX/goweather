@@ -61,7 +61,7 @@ The button at the top of the sidebar finds where you are through the system loca
 to about a kilometre and sent to [Nominatim](https://nominatim.openstreetmap.org/) to get the name of
 the place. The forecast of every location is requested from Open-Meteo by its coordinates.
 
-The weather is updated every 15 minutes and after sleep, one location a minute. **Refresh** in the
+The weather is updated every 30 minutes and after sleep, one location a minute. **Refresh** in the
 menu updates all at once, except those loaded without errors less than a minute ago. Without a network, GoWeather keeps showing
 the last data and says when they were received.
 
@@ -91,7 +91,8 @@ from −25 °C. These are not official warnings, so they have no colour and no n
 ## Settings
 
 Units and language follow the system. To choose °C or °F, m/s, km/h or mph, English, Russian or Greek, open
-**Preferences** in the menu of the window.
+**Preferences** in the menu of the window. The weather can be updated every 15 minutes, 30 minutes or
+hour there, too.
 
 Locations and settings are stored in `~/.config/goweather/config.json`:
 
@@ -110,7 +111,8 @@ Locations and settings are stored in `~/.config/goweather/config.json`:
   "settings": {
     "temperature": "celsius",
     "wind": "ms",
-    "lang": "en"
+    "lang": "en",
+    "update_minutes": 30
   }
 }
 ```

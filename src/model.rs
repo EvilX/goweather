@@ -38,16 +38,35 @@ impl Location {
     }
 }
 
+/// How often the weather is downloaded, in minutes.
+pub const UPDATE_MINUTES: [u32; 3] = [15, 30, 60];
+
 /// `None` means "as in the system".
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
     pub temperature: Option<TempUnit>,
     pub wind: Option<WindUnit>,
     pub lang: Option<Lang>,
+    /// One of `UPDATE_MINUTES`.
+    pub update_minutes: u32,
+}
+
+impl Default for Settings {
+    fn default() -> Settings {
+        Settings { temperature: None, wind: None, lang: None, update_minutes: 30 }
+    }
 }
 
 impl Settings {
+    /// Time between updates. The file of settings may be edited by hand, so another
+    /// number gives the nearest longer choice.
+    pub fn update_interval(&self) -> TimeDelta {
+        let [.., longest] = UPDATE_MINUTES;
+        let minutes = UPDATE_MINUTES.into_iter().find(|m| *m >= self.update_minutes);
+        TimeDelta::minutes(minutes.unwrap_or(longest).into())
+    }
+
     pub fn resolve(&self, system: Prefs) -> Prefs {
         Prefs {
             temperature: self.temperature.unwrap_or(system.temperature),
@@ -130,10 +149,11 @@ impl Weather {
         now.naive_utc() + TimeDelta::seconds(self.utc_offset)
     }
 
-    /// Current conditions. Once the measurement is over an hour old, the forecast
+    /// Current conditions. Once the measurement is much over an hour old, the forecast
     /// for this hour is closer to the truth than the measurement.
     pub fn now_at(&self, now: DateTime<Utc>) -> Current {
-        if now - self.fetched < TimeDelta::hours(1) {
+        // Updates may be an hour apart, and locations take turns.
+        if now - self.fetched < TimeDelta::minutes(75) {
             return self.current;
         }
         match self.next_hours(self.local_now(now), 1).first() {
@@ -209,6 +229,19 @@ mod tests {
         assert_eq!(w.day_hours(day("2026-12-28"), at("2026-12-28T23:59")).len(), 1);
         // A stale cache: the day is over.
         assert!(w.day_hours(day("2026-12-28"), at("2026-12-29T10:00")).is_empty());
+    }
+
+    #[test]
+    fn update_interval() {
+        let minutes = |json: &str| {
+            serde_json::from_str::<Settings>(json).unwrap().update_interval().num_minutes()
+        };
+        // Settings of older versions have no interval.
+        assert_eq!(minutes(r#"{"lang":"ru"}"#), 30);
+        assert_eq!(minutes(r#"{"update_minutes":15}"#), 15);
+        assert_eq!(minutes(r#"{"update_minutes":60}"#), 60);
+        assert_eq!(minutes(r#"{"update_minutes":0}"#), 15);
+        assert_eq!(minutes(r#"{"update_minutes":1000}"#), 60);
     }
 
     #[test]
