@@ -59,6 +59,7 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Remove" => "Удалить",
         "Weather data by Open-Meteo.com" => "Данные о погоде: Open-Meteo.com",
         "Official warnings by EUMETNET – MeteoAlarm" => "Официальные предупреждения: EUMETNET – MeteoAlarm",
+        "Further on, the forecast is approximate" => "Дальше прогноз приблизительный",
         "Main menu" => "Главное меню",
         "Refresh" => "Обновить",
         "Weather of your locations in the GNOME top bar" => "Погода ваших местоположений в верхней панели GNOME",

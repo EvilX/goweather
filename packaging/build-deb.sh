@@ -56,7 +56,7 @@ Priority: optional
 Homepage: https://github.com/EvilX/goweather
 Description: Weather of your locations in the GNOME top bar
  GoWeather shows the temperature in the GNOME top bar, a menu with up to 12
- locations and a window with the weather now, the next 24 hours, 10 days and the
+ locations and a window with the weather now, the next 24 hours, 14 days and the
  times of the sun and the moon. The forecast comes from Open-Meteo.
  Official warnings for Europe come from MeteoAlarm.
 END

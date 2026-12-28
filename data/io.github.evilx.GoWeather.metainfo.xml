@@ -19,8 +19,8 @@
       и окно с подробностями по каждому из них.
     </p>
     <ul>
-      <li>The weather now, the next 24 hours and 10 days</li>
-      <li xml:lang="ru">Погода сейчас, на ближайшие 24 часа и на 10 дней</li>
+      <li>The weather now, the next 24 hours and 14 days</li>
+      <li xml:lang="ru">Погода сейчас, на ближайшие 24 часа и на 14 дней</li>
       <li>Sunrise, sunset, moonrise, moonset and the phase of the moon</li>
       <li xml:lang="ru">Восход и заход солнца и луны, фаза луны</li>
       <li>Official warnings of European weather services, collected by MeteoAlarm, and hints from the forecast everywhere</li>
@@ -43,6 +43,12 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.4" date="2026-12-28">
+      <description>
+        <p>The forecast covers 14 days instead of 10.</p>
+        <p xml:lang="ru">Прогноз теперь на 14 дней вместо 10.</p>
+      </description>
+    </release>
     <release version="1.0.3" date="2026-12-28">
       <description>
         <p>Official warnings about dangerous weather in Europe, collected by MeteoAlarm, with a notification about each new one. Hints from the forecast for the whole world.</p>

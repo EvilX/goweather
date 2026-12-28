@@ -4,7 +4,7 @@
 %global uuid goweather@leonid.nasedkin
 
 Name:           goweather
-Version:        1.0.3
+Version:        1.0.4
 Release:        1%{?dist}
 Summary:        Weather of your locations in the GNOME top bar
 # The drizzle and sleet icons contain the cloud of the Adwaita icon theme.
@@ -27,7 +27,7 @@ Recommends:     geoclue2
 
 %description
 GoWeather shows the temperature in the GNOME top bar, a menu with up to 12
-locations and a window with the weather now, the next 24 hours, 10 days and the
+locations and a window with the weather now, the next 24 hours, 14 days and the
 times of the sun and the moon. The forecast comes from Open-Meteo.
 Official warnings for Europe come from MeteoAlarm.
 
@@ -65,6 +65,9 @@ cargo test --release --offline --locked
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 
 %changelog
+* Mon Dec 28 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.0.4-1
+- Forecast for 14 days
+
 * Mon Dec 28 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.0.3-1
 - Official warnings for Europe from MeteoAlarm, with notifications
 - Hints about dangerous weather from the forecast

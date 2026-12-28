@@ -13,6 +13,8 @@ use gtk::prelude::*;
 use crate::moon::moon;
 
 const HOURS: usize = 24;
+/// Later days show the trend rather than the weather.
+const RELIABLE_DAYS: usize = 10;
 
 /// The day whose details are unfolded.
 pub type OpenDay = Rc<Cell<Option<NaiveDate>>>;
@@ -421,7 +423,15 @@ fn daily(
         .build();
     let shared = Rc::new((location.clone(), weather.clone(), *prefs));
     let mut days = Vec::new();
-    for day in weather.next_days(local) {
+    for (i, day) in weather.next_days(local).iter().enumerate() {
+        if i == RELIABLE_DAYS {
+            let note =
+                label(l.t("Further on, the forecast is approximate"), &["caption", "dimmed"]);
+            note.set_margin_top(8);
+            note.set_margin_bottom(8);
+            let row = gtk::ListBoxRow::builder().activatable(false).focusable(false).child(&note);
+            list.append(&row.build());
+        }
         let view = row(6);
         view.set_margin_top(10);
         view.set_margin_bottom(10);

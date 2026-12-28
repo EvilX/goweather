@@ -14,7 +14,7 @@ const FORECAST_URL: &str = "https://api.open-meteo.com/v1/forecast";
 const SEARCH_URL: &str = "https://geocoding-api.open-meteo.com/v1/search";
 const PLACE_URL: &str = "https://geocoding-api.open-meteo.com/v1/get";
 const REVERSE_URL: &str = "https://nominatim.openstreetmap.org/reverse";
-const FORECAST_DAYS: &str = "10";
+const FORECAST_DAYS: &str = "14";
 
 pub(crate) fn agent(timeout: Duration) -> ureq::Agent {
     ureq::Agent::config_builder()
