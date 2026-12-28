@@ -28,7 +28,7 @@
     </ul>
   </description>
   <launchable type="desktop-id">io.github.evilx.GoWeather.desktop</launchable>
-  <url type="homepage">https://github.com/EvilX/goweather</url>
+  <url type="homepage">https://evilx.github.io/goweather/</url>
   <url type="bugtracker">https://github.com/EvilX/goweather/issues</url>
   <url type="vcs-browser">https://github.com/EvilX/goweather</url>
   <provides>
@@ -43,8 +43,8 @@
   <releases>
     <release version="0.3.0" date="2026-12-28">
       <description>
-        <p>The background of the window shows the weather: clouds, rain, snow, fog, lightning, the sun, the stars and the moon in its phase.</p>
-        <p xml:lang="ru">Фон окна показывает погоду: облака, дождь, снег, туман, молнии, солнце, звёзды и луну в её фазе.</p>
+        <p>The background of the window shows the weather: clouds, rain, snow, fog, lightning, the sun, the stars and the moon in its phase. The details of a day stand out from the list.</p>
+        <p xml:lang="ru">Фон окна показывает погоду: облака, дождь, снег, туман, молнии, солнце, звёзды и луну в её фазе. Подробности дня выделены в списке.</p>
       </description>
     </release>
     <release version="0.2.0" date="2026-12-28">

@@ -12,11 +12,13 @@ use gtk::{gio, glib};
 
 type Listener = Box<dyn Fn(&State)>;
 
+type ErrorHandler = Box<dyn Fn(&str)>;
+
 pub struct Client {
     proxy: gio::DBusProxy,
     state: RefCell<Option<Rc<State>>>,
     listener: RefCell<Option<Listener>>,
-    on_error: RefCell<Option<Box<dyn Fn(&str)>>>,
+    on_error: RefCell<Option<ErrorHandler>>,
 }
 
 impl Client {

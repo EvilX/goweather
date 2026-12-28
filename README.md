@@ -2,6 +2,9 @@
 
 [Русский](README.ru.md) | **English**
 
+[![Latest release](https://img.shields.io/github/v/release/EvilX/goweather)](https://github.com/EvilX/goweather/releases/latest)
+[![Sponsor](https://img.shields.io/github/sponsors/EvilX?label=Sponsor&logo=GitHub)](https://github.com/sponsors/EvilX)
+
 Weather of your locations in the GNOME top bar.
 
 - The top bar shows the temperature in your default location, and its menu lists up to 12 of them.
@@ -13,20 +16,26 @@ Weather of your locations in the GNOME top bar.
 
 ## Install
 
-Needs GNOME 50 or 51: Fedora 45 or Ubuntu 26.04. Build the package as described
-[below](#build-from-source), then install it.
+Needs GNOME 50 or 51. New versions arrive with regular system updates.
 
-Fedora:
-
-```sh
-sudo dnf install ./target/rpmbuild/RPMS/*/goweather-*.rpm
-```
-
-Ubuntu:
+Fedora 45 (x86_64 and aarch64):
 
 ```sh
-sudo apt install ./target/deb/goweather_*.deb
+sudo dnf config-manager addrepo --from-repofile=https://evilx.github.io/goweather/goweather.repo
+sudo dnf install goweather
 ```
+
+Ubuntu 26.04 (amd64 and arm64):
+
+```sh
+sudo install -d /etc/apt/keyrings
+curl -fsSL https://evilx.github.io/goweather/key.gpg | sudo tee /etc/apt/keyrings/goweather.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/goweather.gpg] https://evilx.github.io/goweather/deb $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+  | sudo tee /etc/apt/sources.list.d/goweather.list
+sudo apt update && sudo apt install goweather
+```
+
+The packages are also in the [latest release](https://github.com/EvilX/goweather/releases/latest).
 
 The packages put the GOWeather extension into the system folder, `/usr/share/gnome-shell/extensions`,
 so it is available to all users. Each of them logs out and back in, and turns it on in the
@@ -108,7 +117,8 @@ dpkg-dev desktop-file-utils appstream` on Ubuntu.
 `src/ru.rs`; a test fails if a translation is missing.
 
 For a new version, change it in `Cargo.toml` and `packaging/goweather.spec`, and add it to the spec's
-`%changelog` and to `data/io.github.evilx.GoWeather.metainfo.xml`.
+`%changelog` and to `data/io.github.evilx.GoWeather.metainfo.xml`. A `v*` tag publishes the
+release and the dnf and apt repositories.
 
 ## License
 

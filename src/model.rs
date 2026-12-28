@@ -202,7 +202,7 @@ mod tests {
     #[test]
     fn old_cache_without_day_details() {
         let w = crate::api::parse_forecast(crate::api::tests::FORECAST).unwrap();
-        let mut json = serde_json::to_value(&w.days[0]).unwrap();
+        let mut json = serde_json::to_value(w.days[0]).unwrap();
         json.as_object_mut().unwrap().retain(|k, _| k != "wind" && k != "precipitation_sum");
         let day: Day = serde_json::from_value(json).unwrap();
         assert_eq!((day.wind, day.precipitation_sum), (None, None));

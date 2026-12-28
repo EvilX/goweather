@@ -247,6 +247,9 @@ fn details(
 ) -> gtk::Box {
     let l = prefs.lang;
     let view = column(0);
+    // Keeps the text off the shadows at the edges.
+    view.set_margin_top(12);
+    view.set_margin_bottom(6);
     let mut facts = vec![day.condition.describe(l).to_string()];
     if let Some(amount) = day.precipitation_sum {
         facts.push(if amount > 0.0 {
@@ -351,6 +354,7 @@ fn daily(
 
         let revealer = gtk::Revealer::new();
         let details_row = gtk::ListBoxRow::builder()
+            .css_classes(["details"])
             .activatable(false)
             .focusable(false)
             .visible(false)

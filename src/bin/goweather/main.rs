@@ -18,6 +18,10 @@ use client::Client;
 use window::Window;
 
 fn main() -> glib::ExitCode {
+    if std::env::args().nth(1).as_deref() == Some("--version") {
+        println!("{} {}", env!("CARGO_BIN_NAME"), env!("CARGO_PKG_VERSION"));
+        return glib::ExitCode::SUCCESS;
+    }
     gio::resources_register_include!("goweather.gresource").expect("resources are built in");
     let app = adw::Application::builder()
         .application_id(APP_ID)

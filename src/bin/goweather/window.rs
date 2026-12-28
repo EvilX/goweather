@@ -201,9 +201,14 @@ impl Window {
             .application_name("GoWeather")
             .application_icon(APP_ID)
             .version(env!("CARGO_PKG_VERSION"))
-            .comments(l.t("Weather data by Open-Meteo.com"))
-            .website("https://open-meteo.com/")
+            .developer_name("Leonid Nasedkin & Claude")
+            .copyright("© 2026 Leonid Nasedkin &amp; Claude")
+            .comments(l.t("Weather of your locations in the GNOME top bar"))
+            .website("https://evilx.github.io/goweather/")
+            .license_type(gtk::License::Custom)
+            .license(glib::markup_escape_text(&unwrapped(include_str!("../../../LICENSE"))))
             .build();
+        dialog.add_link(l.t("Weather data by Open-Meteo.com"), "https://open-meteo.com/");
         dialog.present(Some(&self.window));
     }
 
@@ -351,4 +356,16 @@ fn status(icon: &str, title: &str, text: &str, button: &str, action: &str) -> ad
         .css_classes(["pill", "suggested-action"])
         .build();
     adw::StatusPage::builder().icon_name(icon).title(title).description(text).child(&button).build()
+}
+
+/// Joins the lines of each paragraph, for the text to wrap at the width of the dialog.
+/// The heading keeps its lines.
+fn unwrapped(text: &str) -> String {
+    let (heading, body) = text.split_once("\n\n").unwrap_or(("", text));
+    let lines = |part: &str, separator| {
+        part.lines().map(str::trim).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(separator)
+    };
+    let mut paragraphs = vec![lines(heading, "\n")];
+    paragraphs.extend(body.split("\n\n").map(|p| lines(p, " ")).filter(|p| !p.is_empty()));
+    paragraphs.join("\n\n")
 }

@@ -60,6 +60,7 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Weather data by Open-Meteo.com" => "Данные о погоде: Open-Meteo.com",
         "Main menu" => "Главное меню",
         "Refresh" => "Обновить",
+        "Weather of your locations in the GNOME top bar" => "Погода ваших местоположений в верхней панели GNOME",
         "About GoWeather" => "О программе GoWeather",
         "Could not load the weather. The next attempt is in a minute." => "Не удалось загрузить погоду. Следующая попытка через минуту.",
         "No locations yet" => "Местоположений пока нет",

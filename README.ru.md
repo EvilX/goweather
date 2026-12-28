@@ -2,6 +2,9 @@
 
 **Русский** | [English](README.md)
 
+[![Latest release](https://img.shields.io/github/v/release/EvilX/goweather)](https://github.com/EvilX/goweather/releases/latest)
+[![Sponsor](https://img.shields.io/github/sponsors/EvilX?label=Sponsor&logo=GitHub)](https://github.com/sponsors/EvilX)
+
 Погода ваших местоположений в верхней панели GNOME.
 
 - В верхней панели видна температура в местоположении по умолчанию, а в меню — до 12 местоположений.
@@ -12,20 +15,26 @@
 
 ## Установка
 
-Нужен GNOME 50 или 51: Fedora 45 или Ubuntu 26.04. Соберите пакет, как описано
-[ниже](#сборка-из-исходников), и установите его.
+Нужен GNOME 50 или 51. Новые версии приходят вместе с обновлениями системы.
 
-Fedora:
-
-```sh
-sudo dnf install ./target/rpmbuild/RPMS/*/goweather-*.rpm
-```
-
-Ubuntu:
+Fedora 45 (x86_64 и aarch64):
 
 ```sh
-sudo apt install ./target/deb/goweather_*.deb
+sudo dnf config-manager addrepo --from-repofile=https://evilx.github.io/goweather/goweather.repo
+sudo dnf install goweather
 ```
+
+Ubuntu 26.04 (amd64 и arm64):
+
+```sh
+sudo install -d /etc/apt/keyrings
+curl -fsSL https://evilx.github.io/goweather/key.gpg | sudo tee /etc/apt/keyrings/goweather.gpg > /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/goweather.gpg] https://evilx.github.io/goweather/deb $(. /etc/os-release && echo $VERSION_CODENAME) main" \
+  | sudo tee /etc/apt/sources.list.d/goweather.list
+sudo apt update && sudo apt install goweather
+```
+
+Пакеты есть и в [последнем выпуске](https://github.com/EvilX/goweather/releases/latest).
 
 Пакет ставит расширение GOWeather в системную папку `/usr/share/gnome-shell/extensions`, поэтому
 оно доступно всем пользователям. Каждому нужно выйти из сеанса, войти снова и включить его
@@ -106,7 +115,8 @@ desktop-file-utils appstream` в Ubuntu.
 не хватает, тест не пройдёт.
 
 Для новой версии поменяйте её в `Cargo.toml` и `packaging/goweather.spec`, добавьте в `%changelog`
-и в `data/io.github.evilx.GoWeather.metainfo.xml`.
+и в `data/io.github.evilx.GoWeather.metainfo.xml`. Метка `v*` публикует выпуск и репозитории dnf
+и apt.
 
 ## Лицензия
 
