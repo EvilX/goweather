@@ -1,4 +1,4 @@
-//! Background of the forecast that shows the weather.
+//! Background of the window that shows the weather.
 
 mod scenes;
 
@@ -39,6 +39,8 @@ pub struct Sky {
     pub widget: gtk::Overlay,
     area: gtk::GLArea,
     content: gtk::Widget,
+    /// The part of the content with the forecast.
+    forecast: gtk::Widget,
     window: RefCell<glib::WeakRef<gtk::Window>>,
     view: Cell<Option<View>>,
     painter: RefCell<Option<Painter>>,
@@ -49,7 +51,7 @@ pub struct Sky {
 }
 
 impl Sky {
-    pub fn new(content: &impl IsA<gtk::Widget>) -> Rc<Sky> {
+    pub fn new(content: &impl IsA<gtk::Widget>, forecast: &impl IsA<gtk::Widget>) -> Rc<Sky> {
         let area = gtk::GLArea::builder().auto_render(false).visible(false).build();
         let widget = gtk::Overlay::builder().child(&area).build();
         widget.add_overlay(content);
@@ -58,6 +60,7 @@ impl Sky {
             widget,
             area,
             content: content.clone().upcast(),
+            forecast: forecast.clone().upcast(),
             window: RefCell::default(),
             view: Cell::new(None),
             painter: RefCell::default(),
@@ -88,7 +91,9 @@ impl Sky {
             {
                 let dark = adw::StyleManager::default().is_dark();
                 let still = !sky.can_move();
-                painter.paint(area.width(), area.height(), &view, dark, sky.clock.get(), still);
+                let size = (area.width(), area.height());
+                let middle = sky.forecast_middle();
+                painter.paint(size, middle, &view, dark, sky.clock.get(), still);
             }
             glib::Propagation::Stop
         });
@@ -150,6 +155,13 @@ impl Sky {
             self.content.remove_css_class(CSS_CLASS);
         }
         self.area.set_visible(shown);
+    }
+
+    /// Where the text of the forecast is centred, from the left edge of the picture.
+    fn forecast_middle(&self) -> f32 {
+        self.forecast
+            .compute_bounds(&self.area)
+            .map_or(self.area.width() as f32 / 2.0, |b| b.x() + b.width() / 2.0)
     }
 
     fn prepare(self: &Rc<Self>) {
@@ -379,7 +391,15 @@ impl Painter {
         }
     }
 
-    fn paint(&self, width: i32, height: i32, view: &View, dark: bool, time: f64, still: bool) {
+    fn paint(
+        &self,
+        (width, height): (i32, i32),
+        middle: f32,
+        view: &View,
+        dark: bool,
+        time: f64,
+        still: bool,
+    ) {
         let gl = &self.gl;
         let scene = Scene::new(view.condition);
         let size = (width as f32, height as f32);
@@ -429,6 +449,7 @@ impl Painter {
                 (true, false) => scenes::flash(time),
             };
             gl.uniform_1_f32(gl.get_uniform_location(self.scene, "flash").as_ref(), flash);
+            gl.uniform_1_f32(gl.get_uniform_location(self.scene, "middle").as_ref(), middle);
             gl.draw_arrays(glow::TRIANGLES, 0, 3);
             gl.bind_vertex_array(None);
             gl.use_program(None);

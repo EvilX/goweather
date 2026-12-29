@@ -59,13 +59,13 @@ impl Window {
         toolbar.add_top_bar(&header);
         toolbar.add_top_bar(&banner);
         toolbar.set_content(Some(&toasts));
-        let sky = Sky::new(&toolbar);
         let split = adw::OverlaySplitView::builder()
-            .content(&sky.widget)
+            .content(&toolbar)
             .min_sidebar_width(260.0)
             .max_sidebar_width(320.0)
             .sidebar_width_fraction(0.33)
             .build();
+        let sky = Sky::new(&split, &toolbar);
         // The button is only needed while the sidebar does not fit next to the forecast.
         split.bind_property("collapsed", &sidebar_button, "visible").sync_create().build();
         split
@@ -81,7 +81,7 @@ impl Window {
             .default_height(800)
             .width_request(360)
             .height_request(320)
-            .content(&split)
+            .content(&sky.widget)
             .build();
         let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
             adw::BreakpointConditionLengthType::MaxWidth,

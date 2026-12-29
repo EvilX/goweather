@@ -37,13 +37,24 @@ window.sky-storm { background-image: linear-gradient(to bottom, rgba(106, 74, 15
 .hour { padding: 10px 6px; min-width: 48px; border-radius: 10px; }
 .hour.now { background-color: alpha(currentColor, 0.08); }
 
+/* The sidebar is frosted glass over the background of the window. */
+.sidebar-pane, .sidebar-pane:backdrop {
+  background-color: alpha(var(--sidebar-bg-color), 0.35);
+  backdrop-filter: blur(24px);
+}
+/* In a narrow window it lies over the text of the forecast. */
+.overlay-pane {
+  background-color: alpha(var(--window-bg-color), 0.72);
+  backdrop-filter: blur(32px);
+}
+
 /* Over the picture of the weather, see sky/mod.rs. */
-.scene .panel { background-color: rgba(255, 255, 255, 0.40); }
+.scene .panel, .scene .sidebar-pane { background-color: rgba(255, 255, 255, 0.40); }
 .scene .hour.now { background-color: rgba(255, 255, 255, 0.42); }
 .scene .dimmed, .scene headerbar .subtitle { opacity: 0.8; }
 
 @media (prefers-color-scheme: dark) {
-  .scene .panel { background-color: rgba(0, 0, 0, 0.22); }
+  .scene .panel, .scene .sidebar-pane { background-color: rgba(0, 0, 0, 0.22); }
   .scene .hour.now { background-color: rgba(255, 255, 255, 0.12); }
   .warning-mark.level-yellow { color: #f8d53a; }
   .warning-mark.level-orange { color: #ff9526; }

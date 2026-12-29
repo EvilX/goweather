@@ -1,5 +1,6 @@
 uniform sampler2D cloudmap;
 uniform float stars, rain, len, snow, fog, flash, ice;
+uniform float middle; // of the forecast
 uniform vec2 moon; // cosine of the phase, lit side: 1 left, -1 right
 uniform vec3 streak, hill;
 
@@ -13,7 +14,7 @@ void main(){
   vec2 c=vec2(v.x,1.-v.y)*L; float y=c.y/L.y; vec2 o=vec2(L.x*orb.z,orb.w); float od=distance(c,o);
   vec3 col=mix(top,bot,smoothstep(0.,.8,y));
   /* Small particles thin out behind the text. */
-  vec2 tq=vec2((c.x-L.x*.5)/215.,(c.y-205.)/72.); float calm=1.-.8*smoothstep(1.25,.75,length(tq*tq));
+  vec2 tq=vec2((c.x-middle)/215.,(c.y-205.)/72.); float calm=1.-.8*smoothstep(1.25,.75,length(tq*tq));
   if(stars>0.){ for(int i=0;i<2;i++){ float g=i==0?21.:47.; vec2 q=c/g+float(i)*31.; vec2 id=floor(q); float r=h1(id);
       vec2 at=.2+.6*vec2(h1(id+4.),h1(id+8.)); float rad=(i==0?.75:1.5)*(.7+.6*h1(id+2.));
       float tw=.72+.28*sin(T*1.3+r*60.); float s=smoothstep(rad+.7,rad-.6,distance(fract(q),at)*g);
