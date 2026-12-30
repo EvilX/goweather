@@ -42,7 +42,8 @@ struct Service {
     feeds: RefCell<HashMap<String, Feed>>,
     /// Something about the areas is being downloaded.
     searching: Cell<bool>,
-    /// Warnings and hints in the last state sent, to notice that some are over.
+    /// Warnings, hints and the hours of the menu in the last state sent, to notice that
+    /// some are over.
     shown: RefCell<Vec<String>>,
     /// Ids of the notifications and of their locations.
     notifications: RefCell<HashMap<u32, String>>,
@@ -51,7 +52,12 @@ struct Service {
 }
 
 /// Everything that depends on the time and is not updated with the weather.
-fn notices(places: &[Place]) -> Vec<String> {
+fn time_dependent(places: &[Place]) -> Vec<String> {
+    // The menu shows the hours of the default location only.
+    let panel = places.first().and_then(|p| p.panel.as_ref());
+    let hours = panel
+        .into_iter()
+        .flat_map(|p| p.hours.iter().map(|h| h.time.clone()));
     places
         .iter()
         .flat_map(|p| {
@@ -59,6 +65,7 @@ fn notices(places: &[Place]) -> Vec<String> {
                 p.warnings.iter().map(|w| format!("{} {} {}", p.location.id, w.id, w.period));
             warnings.chain(p.hints.iter().map(|h| format!("{} {h}", p.location.id)))
         })
+        .chain(hours)
         .collect()
 }
 
@@ -80,7 +87,7 @@ impl Service {
         glib::idle_add_local_once(move || {
             this.announced.set(false);
             let state = this.build();
-            this.shown.replace(notices(&state.places));
+            this.shown.replace(time_dependent(&state.places));
             let sent = this.connection.emit_signal(
                 None,
                 SERVICE_PATH,
@@ -121,7 +128,7 @@ impl Service {
         self.load(due);
         self.find_areas();
         self.load_warnings();
-        if notices(&self.build().places) != *self.shown.borrow() {
+        if time_dependent(&self.build().places) != *self.shown.borrow() {
             self.changed();
         }
     }

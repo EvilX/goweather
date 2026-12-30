@@ -7,7 +7,8 @@
 
 Weather of your locations in the GNOME top bar.
 
-- The top bar shows the temperature in your default location, and its menu lists up to 12 of them.
+- The top bar shows the temperature in your default location. Its menu lists up to 12 locations, with
+  a forecast for 5 hours for the default one.
 - A click on a location opens a window with the weather now, the next 24 hours, 14 days, the times of
   the sun and the moon and the phase of the moon. A click on a day unfolds its details.
 - Official warnings about dangerous weather in Europe, with a notification, and hints from the

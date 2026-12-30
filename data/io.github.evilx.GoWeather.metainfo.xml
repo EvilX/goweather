@@ -52,6 +52,13 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.8" date="2026-12-30">
+      <description>
+        <p>The top bar menu shows a forecast for 5 hours for the default location, and the icons and temperatures of the others are aligned in columns.</p>
+        <p xml:lang="ru">В меню верхней панели появился прогноз на 5 часов для местоположения по умолчанию, а значки и температура остальных выровнены по столбцам.</p>
+        <p xml:lang="el">Το μενού της επάνω γραμμής δείχνει πρόγνωση 5 ωρών για την προεπιλεγμένη τοποθεσία, και τα εικονίδια και οι θερμοκρασίες των υπόλοιπων είναι στοιχισμένα σε στήλες.</p>
+      </description>
+    </release>
     <release version="1.0.7" date="2026-12-29">
       <description>
         <p>The picture of the weather fills the whole window, and the list of locations is frosted glass over it.</p>

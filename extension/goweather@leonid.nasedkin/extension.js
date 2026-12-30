@@ -198,18 +198,51 @@ export default class GoWeatherExtension extends Extension {
         } else {
             text.add_child(this._text(this._placeholder(place, labels), ''));
         }
-        item.add_child(text);
+        const top = new St.BoxLayout({style_class: 'goweather-top'});
+        top.add_child(text);
         if (panel) {
-            item.add_child(new St.Icon({
+            top.add_child(new St.Icon({
                 gicon: this._weatherIcon(panel.icon),
                 icon_size: 32,
                 y_align: Clutter.ActorAlign.CENTER,
             }));
-            item.add_child(this._text(panel.temperature, 'goweather-temperature', {
+            top.add_child(this._text(panel.temperature, 'goweather-temperature', {
                 y_align: Clutter.ActorAlign.CENTER,
             }));
         }
+        const content = new St.BoxLayout({
+            orientation: Clutter.Orientation.VERTICAL,
+            style_class: 'goweather-content',
+            x_expand: true,
+        });
+        content.add_child(top);
+        // Absent in the state of an older service that still runs after an update.
+        if (panel?.hours?.length)
+            content.add_child(this._hours(panel.hours));
+        item.add_child(content);
         return item;
+    }
+
+    _hours(hours) {
+        const strip = new St.BoxLayout({x_expand: true});
+        strip.layout_manager.homogeneous = true;
+        for (const hour of hours) {
+            const column = new St.BoxLayout({
+                orientation: Clutter.Orientation.VERTICAL,
+                style_class: 'goweather-hour',
+                x_expand: true,
+            });
+            const center = {x_align: Clutter.ActorAlign.CENTER};
+            column.add_child(this._text(hour.time, 'goweather-note', center));
+            column.add_child(new St.Icon({
+                gicon: this._weatherIcon(hour.icon),
+                icon_size: 20,
+                ...center,
+            }));
+            column.add_child(this._text(hour.temperature, '', center));
+            strip.add_child(column);
+        }
+        return strip;
     }
 
     _locationCard(place, labels) {
@@ -231,9 +264,17 @@ export default class GoWeatherExtension extends Extension {
                 style_class: 'popup-menu-icon',
             }));
         }
-        side.add_child(this._text(panel?.temperature ?? this._placeholder(place, labels), '', {
+        // Of the same width in all cards, so that the icons are in one line.
+        const temperature = new St.Bin({
+            style_class: 'goweather-side-temperature',
             y_align: Clutter.ActorAlign.CENTER,
-        }));
+        });
+        temperature.child = this._text(
+            panel?.temperature ?? this._placeholder(place, labels), '', {
+                x_align: Clutter.ActorAlign.END,
+                x_expand: true,
+            });
+        side.add_child(temperature);
         item.add_child(side);
         return item;
     }
