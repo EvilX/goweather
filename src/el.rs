@@ -62,6 +62,8 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Further on, the forecast is approximate" => "Από εδώ και πέρα η πρόγνωση είναι κατά προσέγγιση",
         "Main menu" => "Κύριο μενού",
         "Refresh" => "Ανανέωση",
+        "Weather map" => "Χάρτης καιρού",
+        "Could not open the map" => "Δεν ήταν δυνατό το άνοιγμα του χάρτη",
         "Weather of your locations in the GNOME top bar" => "Ο καιρός στις τοποθεσίες σας, στην επάνω γραμμή του GNOME",
         "About GoWeather" => "Περί GoWeather",
         "Could not load the weather. The next attempt is in a minute." => "Δεν ήταν δυνατή η φόρτωση του καιρού. Η επόμενη προσπάθεια θα γίνει σε ένα λεπτό.",

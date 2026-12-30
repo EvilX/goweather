@@ -6,5 +6,6 @@
     <file>icons/scalable/status/goweather-sleet-symbolic.svg</file>
     <file>icons/scalable/status/goweather-moonrise-symbolic.svg</file>
     <file>icons/scalable/status/goweather-moonset-symbolic.svg</file>
+    <file>icons/scalable/status/goweather-globe-symbolic.svg</file>
   </gresource>
 </gresources>

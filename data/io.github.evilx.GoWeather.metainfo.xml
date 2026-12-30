@@ -52,6 +52,13 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.2.0" date="2026-12-30">
+      <description>
+        <p>The globe button in the header of the window opens the weather map around the location in the browser.</p>
+        <p xml:lang="ru">Кнопка с глобусом в заголовке окна открывает в браузере погодную карту вокруг местоположения.</p>
+        <p xml:lang="el">Το κουμπί με την υδρόγειο στην κεφαλίδα του παραθύρου ανοίγει στο πρόγραμμα περιήγησης τον χάρτη καιρού γύρω από την τοποθεσία.</p>
+      </description>
+    </release>
     <release version="1.1.1" date="2026-12-30">
       <description>
         <p>The extension is now called GoWeather in the list of extensions, like the application.</p>

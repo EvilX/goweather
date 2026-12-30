@@ -66,6 +66,10 @@ The weather is updated every 30 minutes and after sleep, one location a minute. 
 menu updates all at once, except those loaded without errors less than a minute ago. Without a network, GoWeather keeps showing
 the last data and says when they were received.
 
+The globe button in the header opens the precipitation around the location on
+[maps.open-meteo.com](https://maps.open-meteo.com/) in the browser. Wind and other layers can be chosen
+there. The address of the page contains the coordinates of the location.
+
 ## Warnings
 
 In Europe, GoWeather shows the official warnings of the national weather services, collected by

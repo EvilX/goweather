@@ -36,6 +36,16 @@ impl Location {
         }
         parts.join(", ")
     }
+
+    /// The map of precipitation on the site of Open-Meteo. The parameters mark the
+    /// location, the fragment sets the zoom to see the weather around it.
+    pub fn map_url(&self) -> String {
+        let (lat, lon) = (self.latitude, self.longitude);
+        format!(
+            "https://maps.open-meteo.com/?domain=ecmwf_ifs&variable=precipitation\
+             &lat={lat}&lon={lon}#6/{lat}/{lon}"
+        )
+    }
 }
 
 /// How often the weather is downloaded, in minutes.
@@ -215,6 +225,23 @@ pub fn moon_name(phase: f64, lang: Lang) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn map_of_a_location() {
+        let location = Location {
+            id: "1".into(),
+            name: "Santiago".into(),
+            region: String::new(),
+            country: String::new(),
+            latitude: -33.45,
+            longitude: -70.5,
+        };
+        assert_eq!(
+            location.map_url(),
+            "https://maps.open-meteo.com/?domain=ecmwf_ifs&variable=precipitation\
+             &lat=-33.45&lon=-70.5#6/-33.45/-70.5"
+        );
+    }
 
     #[test]
     fn hours_of_a_day() {

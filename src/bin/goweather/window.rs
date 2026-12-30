@@ -23,6 +23,7 @@ pub struct Window {
     sky: Rc<Sky>,
     sidebar_button: gtk::ToggleButton,
     menu_button: gtk::MenuButton,
+    map_button: gtk::Button,
     banner: adw::Banner,
     toasts: adw::ToastOverlay,
     scroller: gtk::ScrolledWindow,
@@ -45,9 +46,15 @@ impl Window {
             gtk::ToggleButton::builder().icon_name("mark-location-symbolic").build();
         let menu_button =
             gtk::MenuButton::builder().icon_name("open-menu-symbolic").primary(true).build();
+        let map_button = gtk::Button::builder()
+            .icon_name("goweather-globe-symbolic")
+            .action_name("win.map")
+            .visible(false)
+            .build();
         let header = adw::HeaderBar::builder().title_widget(&title).build();
         header.pack_start(&sidebar_button);
         header.pack_end(&menu_button);
+        header.pack_end(&map_button);
         let banner = adw::Banner::new("");
         let scroller = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
@@ -111,6 +118,7 @@ impl Window {
                 sky,
                 sidebar_button,
                 menu_button,
+                map_button,
                 banner,
                 toasts,
                 scroller,
@@ -162,6 +170,7 @@ impl Window {
                 w.locations.focus_search();
             }),
             action("refresh", Window::refresh),
+            action("map", Window::open_map),
             action("preferences", |w| settings::show(&w.window, &w.client)),
             action("about", Window::show_about),
         ]);
@@ -176,6 +185,26 @@ impl Window {
             return;
         }
         self.client.refresh();
+    }
+
+    /// Opens the map around the location on screen in the browser.
+    fn open_map(self: &Rc<Self>) {
+        let Some(state) = self.client.state() else { return };
+        let Some(place) = shown(&state, &self.selected.borrow()) else { return };
+        let l = state.prefs.lang;
+        let this = Rc::downgrade(self);
+        gtk::UriLauncher::new(&place.location.map_url()).launch(
+            Some(&self.window),
+            gio::Cancellable::NONE,
+            move |result| {
+                if let Err(error) = result
+                    && !error.matches(gtk::DialogError::Dismissed)
+                    && let Some(this) = this.upgrade()
+                {
+                    this.toasts.add_toast(adw::Toast::new(l.t("Could not open the map")));
+                }
+            },
+        );
     }
 
     pub fn present(&self) {
@@ -222,6 +251,7 @@ impl Window {
         }
         self.sidebar_button.set_tooltip_text(Some(l.t("Locations")));
         self.menu_button.set_tooltip_text(Some(l.t("Main menu")));
+        self.map_button.set_tooltip_text(Some(l.t("Weather map")));
         let menu = gio::Menu::new();
         menu.append(Some(l.t("Refresh")), Some("win.refresh"));
         menu.append(Some(l.t("Preferences")), Some("win.preferences"));
@@ -253,8 +283,8 @@ impl Window {
     fn render(&self, state: &State) {
         self.set_language(state.prefs.lang);
         let selected = self.selected.borrow();
-        let place =
-            state.places.iter().find(|p| p.location.id == *selected).or(state.places.first());
+        let place = shown(state, &selected);
+        self.map_button.set_visible(place.is_some());
         self.locations.render(state, place.map(|p| p.location.id.as_str()));
         // Without locations the first thing to do is to find one.
         if !self.welcome.replace(place.is_none()) && place.is_none() {
@@ -350,6 +380,11 @@ impl Window {
         );
         self.scroller.set_child(Some(&page));
     }
+}
+
+/// The selected location, or the default one.
+fn shown<'a>(state: &'a State, selected: &str) -> Option<&'a Place> {
+    state.places.iter().find(|p| p.location.id == selected).or(state.places.first())
 }
 
 fn status(icon: &str, title: &str, text: &str, button: &str, action: &str) -> adw::StatusPage {

@@ -62,6 +62,8 @@ pub fn translate(text: &str) -> Option<&'static str> {
         "Further on, the forecast is approximate" => "Дальше прогноз приблизительный",
         "Main menu" => "Главное меню",
         "Refresh" => "Обновить",
+        "Weather map" => "Карта погоды",
+        "Could not open the map" => "Не удалось открыть карту",
         "Weather of your locations in the GNOME top bar" => "Погода ваших местоположений в верхней панели GNOME",
         "About GoWeather" => "О программе GoWeather",
         "Could not load the weather. The next attempt is in a minute." => "Не удалось загрузить погоду. Следующая попытка через минуту.",
