@@ -342,7 +342,9 @@ impl Locations {
             let condition = place.weather.as_ref().map(|w| w.now_at(Utc::now()).condition);
             image.set_tooltip_text(condition.map(|c| c.describe(l)));
             view.append(&image);
-            view.append(&text(&panel.temperature, &["numeric"]));
+            let temperature = text(&panel.temperature, &["numeric", "side-temperature"]);
+            temperature.set_xalign(1.0);
+            view.append(&temperature);
         }
         let row = gtk::ListBoxRow::builder().child(&view).css_classes(["location"]).build();
 

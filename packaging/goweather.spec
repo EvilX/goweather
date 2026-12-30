@@ -4,7 +4,7 @@
 %global uuid goweather@leonid.nasedkin
 
 Name:           goweather
-Version:        1.0.8
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        Weather of your locations in the GNOME top bar
 # The drizzle and sleet icons contain the cloud of the Adwaita icon theme.
@@ -65,6 +65,9 @@ cargo test --release --offline --locked
 %{_datadir}/gnome-shell/extensions/%{uuid}/
 
 %changelog
+* Wed Dec 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.1.0-1
+- Weather icons and temperatures in the sidebar are aligned in columns
+
 * Wed Dec 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.0.8-1
 - Forecast for 5 hours in the top bar menu
 - Weather icons and temperatures of the menu are aligned in columns

@@ -52,6 +52,13 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.1.0" date="2026-12-30">
+      <description>
+        <p>The weather icons and temperatures in the list of locations are aligned in columns.</p>
+        <p xml:lang="ru">Значки погоды и температура в списке местоположений выровнены по столбцам.</p>
+        <p xml:lang="el">Τα εικονίδια του καιρού και οι θερμοκρασίες στη λίστα τοποθεσιών είναι στοιχισμένα σε στήλες.</p>
+      </description>
+    </release>
     <release version="1.0.8" date="2026-12-30">
       <description>
         <p>The top bar menu shows a forecast for 5 hours for the default location, and the icons and temperatures of the others are aligned in columns.</p>
