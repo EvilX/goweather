@@ -39,7 +39,7 @@ sudo apt update && sudo apt install goweather
 
 Пакеты есть и в [последнем выпуске](https://github.com/EvilX/goweather/releases/latest).
 
-Пакет ставит расширение GOWeather в системную папку `/usr/share/gnome-shell/extensions`, поэтому
+Пакет ставит расширение GoWeather в системную папку `/usr/share/gnome-shell/extensions`, поэтому
 оно доступно всем пользователям. Каждому нужно выйти из сеанса, войти снова и включить его
 в приложении «Расширения» или командой:
 

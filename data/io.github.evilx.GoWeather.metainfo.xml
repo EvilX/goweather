@@ -54,9 +54,9 @@
   <releases>
     <release version="1.1.1" date="2026-12-30">
       <description>
-        <p>New screenshots on the project page. The application itself has not changed.</p>
-        <p xml:lang="ru">Новые снимки на странице проекта. Сама программа не изменилась.</p>
-        <p xml:lang="el">Νέα στιγμιότυπα στη σελίδα του έργου. Η ίδια η εφαρμογή δεν άλλαξε.</p>
+        <p>The extension is now called GoWeather in the list of extensions, like the application.</p>
+        <p xml:lang="ru">В списке расширений расширение теперь называется GoWeather, как и программа.</p>
+        <p xml:lang="el">Στη λίστα επεκτάσεων η επέκταση ονομάζεται πλέον GoWeather, όπως και η εφαρμογή.</p>
       </description>
     </release>
     <release version="1.1.0" date="2026-12-30">

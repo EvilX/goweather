@@ -40,7 +40,7 @@ sudo apt update && sudo apt install goweather
 
 The packages are also in the [latest release](https://github.com/EvilX/goweather/releases/latest).
 
-The packages put the GOWeather extension into the system folder, `/usr/share/gnome-shell/extensions`,
+The packages put the GoWeather extension into the system folder, `/usr/share/gnome-shell/extensions`,
 so it is available to all users. Each of them logs out and back in, and turns it on in the
 Extensions app or with a command:
 

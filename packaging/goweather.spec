@@ -66,7 +66,8 @@ cargo test --release --offline --locked
 
 %changelog
 * Wed Dec 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.1.1-1
-- New screenshots on the project page, no changes in the application
+- The extension is called GoWeather in the list of extensions
+- New screenshots on the project page
 
 * Wed Dec 30 2026 Leonid Nasedkin <leonidnasedkin@gmail.com> - 1.1.0-1
 - Weather icons and temperatures in the sidebar are aligned in columns

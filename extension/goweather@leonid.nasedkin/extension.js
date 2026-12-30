@@ -28,7 +28,7 @@ const ServiceProxy = Gio.DBusProxy.makeProxyWrapper(`
 export default class GoWeatherExtension extends Extension {
     enable() {
         this._cancellable = new Gio.Cancellable();
-        this._indicator = new PanelMenu.Button(0.5, 'GOWeather');
+        this._indicator = new PanelMenu.Button(0.5, 'GoWeather');
         this._indicator.menu.box.add_style_class_name('goweather-menu');
 
         const box = new St.BoxLayout({style_class: 'panel-status-indicators-box'});
@@ -75,7 +75,7 @@ export default class GoWeatherExtension extends Extension {
             if (cancellable.is_cancelled())
                 return;
             if (error) {
-                console.error(`GOWeather: ${error.message}`);
+                console.error(`GoWeather: ${error.message}`);
                 return;
             }
             this._proxy = proxy;
@@ -112,7 +112,7 @@ export default class GoWeatherExtension extends Extension {
         } catch (e) {
             if (cancellable.is_cancelled())
                 return;
-            console.error(`GOWeather: ${e.message}`);
+            console.error(`GoWeather: ${e.message}`);
             this._requestStateLater(RETRY_DELAY_SECONDS);
         }
     }
@@ -282,14 +282,14 @@ export default class GoWeatherExtension extends Extension {
     _open(id) {
         const app = Shell.AppSystem.get_default().lookup_app(`${APP_ID}.desktop`);
         if (!app) {
-            Main.notifyError('GOWeather', 'The GoWeather application is not installed.');
+            Main.notifyError('GoWeather', 'The GoWeather application is not installed.');
             return;
         }
         const uris = id ? [`goweather://location/${id}`] : [];
         try {
             app.app_info.launch_uris(uris, global.create_app_launch_context(0, -1));
         } catch (e) {
-            Main.notifyError('GOWeather', e.message);
+            Main.notifyError('GoWeather', e.message);
         }
     }
 }
