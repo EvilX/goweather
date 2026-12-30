@@ -196,6 +196,7 @@ footer a { color: var(--muted); }
 .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 36px; }
 .shots figure { margin: 0; }
 .shots img { border-radius: 14px; box-shadow: var(--shadow); }
+.shots.menu { max-width: 573px; margin-left: auto; margin-right: auto; }
 .shots figcaption { margin-top: 14px; font-size: 14.5px; color: var(--muted); text-align: center; }
 </style>
 </head>
@@ -208,6 +209,7 @@ footer a { color: var(--muted); }
   <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></g></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M16 6.5h2M12 12h6M12 15.5h6"/></g></symbol>
   <symbol id="i-sky" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19.5a4.5 4.5 0 01-.6-8.96A5.5 5.5 0 0118 11.6a4 4 0 01-.5 7.9z"/><path d="M12 2.5v1M5 5l.8.8M19 5l-.8.8"/></g></symbol>
 </svg>
 
@@ -270,6 +272,16 @@ footer a { color: var(--muted); }
           <h3 data-i18n="f6">Warnings</h3>
           <p data-i18n="f6_t">Official ones for Europe from <a href="https://meteoalarm.org/">MeteoAlarm</a>, with a notification, and hints from the forecast everywhere.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform" id="menu">
+    <div class="wrap">
+      <div class="head"><svg><use href="#i-bar"/></svg><h2 data-i18n="menu_h">One click away</h2></div>
+      <p class="sub" data-i18n="menu_sub">The menu shows the next hours in your default location and the weather now in all the others. A click opens the full forecast.</p>
+      <div class="shots menu">
+        <figure><img data-shot="menu" src="screenshots/menu-en.png" width="860" height="660" loading="lazy" data-i18n-alt="alt3" alt="The menu in the GNOME top bar: a forecast for 5 hours and a list of locations with their temperatures"></figure>
       </div>
     </div>
   </section>
@@ -356,6 +368,9 @@ var T = {
     f5_t: 'Обновляется сама каждые 30 минут или как выберете, а ещё после сна. Без сети видны последние известные данные.',
     f6: 'Предупреждения',
     f6_t: 'Официальные для Европы от <a href="https://meteoalarm.org/">MeteoAlarm</a>, с уведомлением, и подсказки по прогнозу во всём мире.',
+    menu_h: 'Погода под рукой',
+    menu_sub: 'В меню видны ближайшие часы в местоположении по умолчанию и погода сейчас во всех остальных. Клик открывает полный прогноз.',
+    alt3: 'Меню в верхней панели GNOME: прогноз на 5 часов и список местоположений с температурой',
     win_h: 'Окно в погоду',
     win_sub: 'Облака, дождь, снег, туман и молнии, днём солнце, ночью звёзды и луна в её настоящей фазе. Картинка движется, только пока окно активно.',
     alt1: 'Окно: слева местоположения, справа прогноз на фоне неба с облаками',
@@ -397,6 +412,9 @@ var T = {
     f5_t: 'Ενημερώνεται μόνος του κάθε 30 λεπτά ή όσο συχνά επιλέξετε, και μετά την αναστολή. Χωρίς δίκτυο δείχνει τα τελευταία γνωστά δεδομένα.',
     f6: 'Προειδοποιήσεις',
     f6_t: 'Επίσημες για την Ευρώπη από το <a href="https://meteoalarm.org/">MeteoAlarm</a>, με ειδοποίηση, και υποδείξεις από την πρόγνωση παντού.',
+    menu_h: 'Με ένα κλικ',
+    menu_sub: 'Το μενού δείχνει τις επόμενες ώρες στην προεπιλεγμένη τοποθεσία και τον καιρό τώρα σε όλες τις άλλες. Ένα κλικ ανοίγει την πλήρη πρόγνωση.',
+    alt3: 'Το μενού στην επάνω γραμμή του GNOME: πρόγνωση 5 ωρών και λίστα τοποθεσιών με τις θερμοκρασίες τους',
     win_h: 'Ένα παράθυρο στον καιρό',
     win_sub: 'Σύννεφα, βροχή, χιόνι, ομίχλη και αστραπές, ο ήλιος την ημέρα, τα αστέρια και η σελήνη στην πραγματική της φάση τη νύχτα. Η εικόνα κινείται μόνο όσο το παράθυρο είναι ενεργό.',
     alt1: 'Το παράθυρο με τις τοποθεσίες αριστερά και την πρόγνωση πάνω σε ουρανό με σύννεφα',
