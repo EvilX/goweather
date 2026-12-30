@@ -1,0 +1,7 @@
+[goweather]
+name=GoWeather
+baseurl=https://evilx.github.io/goweather/rpm/fedora/$releasever/$basearch/
+enabled=1
+repo_gpgcheck=1
+gpgcheck=1
+gpgkey=https://evilx.github.io/goweather/key.asc

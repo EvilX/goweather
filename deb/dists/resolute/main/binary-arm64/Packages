@@ -1,0 +1,69 @@
+Package: goweather
+Architecture: arm64
+Version: 1.1.0-1~ubuntu26.04
+Priority: optional
+Section: gnome
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 9076
+Depends: libadwaita-1-0 (>= 1.6~beta), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libpango-1.0-0 (>= 1.14.0), hicolor-icon-theme, adwaita-icon-theme
+Recommends: geoclue-2.0
+Suggests: gnome-shell
+Filename: pool/resolute/goweather_1.1.0-1~ubuntu26.04_arm64.deb
+Size: 2176924
+MD5sum: 85c129d1737405c75d95197f53241395
+SHA1: dfc7b99a6d006805312790c597fbaf4375450f0c
+SHA256: b614362e6ead1e42ea3ab3519ba503b37daf2e7932088e43099a6faa7aaa6bfe
+SHA512: b9fcbc2b15d207998ac3470f8209aa7a7e24f8ebaf57d870202c4e1e2a963d2d91d97ffbd3944625dbd94d96b25cecdcadb54057663c28298bbb82f5fc7ef5c2
+Homepage: https://github.com/EvilX/goweather
+Description: Weather of your locations in the GNOME top bar
+ GoWeather shows the temperature in the GNOME top bar, a menu with up to 12
+ locations and a window with the weather now, the next 24 hours, 14 days and the
+ times of the sun and the moon. The forecast comes from Open-Meteo.
+ Official warnings for Europe come from MeteoAlarm.
+
+Package: goweather
+Architecture: arm64
+Version: 1.1.1-1~ubuntu26.04
+Priority: optional
+Section: gnome
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 9076
+Depends: libadwaita-1-0 (>= 1.6~beta), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libpango-1.0-0 (>= 1.14.0), hicolor-icon-theme, adwaita-icon-theme
+Recommends: geoclue-2.0
+Suggests: gnome-shell
+Filename: pool/resolute/goweather_1.1.1-1~ubuntu26.04_arm64.deb
+Size: 2167250
+MD5sum: a3cacf99e773e5b5cc399292a5f42bf3
+SHA1: b76139d0db30882d5b0161e685f8c9b4b105a89a
+SHA256: dd32bacb0ec90e8ec7aa8714d9c219944583bea606e90b7dc04e45deb884c77d
+SHA512: 1ca30bbb57d665e1a3cf0cd1c80a89d569d1b53ab5131de9d170dbb6703228557fad9b0fa3ef097989bea10ba00fae1458fa8ca7161d4b23b3dab6d6e4b7edbb
+Homepage: https://github.com/EvilX/goweather
+Description: Weather of your locations in the GNOME top bar
+ GoWeather shows the temperature in the GNOME top bar, a menu with up to 12
+ locations and a window with the weather now, the next 24 hours, 14 days and the
+ times of the sun and the moon. The forecast comes from Open-Meteo.
+ Official warnings for Europe come from MeteoAlarm.
+
+Package: goweather
+Architecture: arm64
+Version: 1.2.0-1~ubuntu26.04
+Priority: optional
+Section: gnome
+Maintainer: Leonid Nasedkin <leonidnasedkin@gmail.com>
+Installed-Size: 9080
+Depends: libadwaita-1-0 (>= 1.6~beta), libc6 (>= 2.38), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.12.0), libpango-1.0-0 (>= 1.14.0), hicolor-icon-theme, adwaita-icon-theme
+Recommends: geoclue-2.0
+Suggests: gnome-shell
+Filename: pool/resolute/goweather_1.2.0-1~ubuntu26.04_arm64.deb
+Size: 2173810
+MD5sum: 5fe5264cdd944d36f6e1375d60e277a0
+SHA1: b7b9a63f3b03cc5b741c79a36bfb6c3e522642aa
+SHA256: bfc1b446f05cca43eed14289f1ef0fa555355a1345c9532882288009cb61971a
+SHA512: ea6a53f68e3dbd410c2832c155d721aebb1ff9b636457f75608fea4a58d1f48bec4ac9827934dfe43d5625d3ebc7e0d3719d2537e999ccb28342de603e03974a
+Homepage: https://github.com/EvilX/goweather
+Description: Weather of your locations in the GNOME top bar
+ GoWeather shows the temperature in the GNOME top bar, a menu with up to 12
+ locations and a window with the weather now, the next 24 hours, 14 days and the
+ times of the sun and the moon. The forecast comes from Open-Meteo.
+ Official warnings for Europe come from MeteoAlarm.
+

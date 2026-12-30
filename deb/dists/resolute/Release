@@ -1,0 +1,31 @@
+Architectures: amd64 arm64
+Codename: resolute
+Components: main
+Date: Wed, 30 Dec 2026 19:55:27 +0000
+Label: goweather
+Origin: goweather
+Suite: resolute
+MD5Sum:
+ f5809df3b43a32db9bd64cc2b8904f86              152 Release
+ 89e33e71a1b5019107f92f8171f9f211             3696 main/binary-amd64/Packages
+ 98d19849affc96824d6cfb7483463c0c             1182 main/binary-amd64/Packages.gz
+ 1ca1511479a1063770dda58b65a8d623             3693 main/binary-arm64/Packages
+ 85103d0e18d8728e5dc713170de2c009             1179 main/binary-arm64/Packages.gz
+SHA1:
+ 5301dca7dceee835283725d293851cf9b7d1b0e7              152 Release
+ 941b3422ca7cf0974084675dc01e9a82de957d8d             3696 main/binary-amd64/Packages
+ 9187882a3984f71c97a049af6198b89c37755181             1182 main/binary-amd64/Packages.gz
+ 8ca6eeb9d256f8c3eba761303f610f4ae696b37f             3693 main/binary-arm64/Packages
+ 6377bfe4d43bcae6bedbbb6b1f0b0e6e33030b4c             1179 main/binary-arm64/Packages.gz
+SHA256:
+ 6917d75426e9cffa84fbf9760f6d8d04f2903bdd92a4ea4326d253115dd33597              152 Release
+ 0c3f2524bd49fe1b46bbcdb0b05a7bff85f972a2fd277189d218ecc6c4b32079             3696 main/binary-amd64/Packages
+ c2a087d28b37516ba13449566990fe0df9ad77bffe7b1ea7ee4799df1c3530f5             1182 main/binary-amd64/Packages.gz
+ e987192cfb6499f1b4b57fd28bf8a46092d86d26a0bb201839f4d7bf957057a0             3693 main/binary-arm64/Packages
+ 6e07b3b6a635aecdee23f15ba4d53626a0e3db6b3d2ef7ff2debbaa76ba901c8             1179 main/binary-arm64/Packages.gz
+SHA512:
+ 62bc73910c3794fe1722fe99dfabb3c418f5fbd6794c179c9d3e710c6758c1859a9f878db21861c82ee9e92d418a793ce8bd65bc7ff6818b949be10325787bce              152 Release
+ 8a74e0924eb073e1e69b0c00f64374d0b996c4ce3832b167a4c196fcd794edd9fd3f173d256b7db0afae2cc76f29f02d496ca5522dd03aaa3fd5aa8ed4539a5e             3696 main/binary-amd64/Packages
+ 1cb460459652f007043743de66b4deb5a60b0e74a3548979399eb075271cc46edae784376c067d74004369f89e92e9aa386cfb5c34429651b1256cfa78c342f6             1182 main/binary-amd64/Packages.gz
+ d8982dc6d189bab354c09a8c0656277d40990621b4e1b4981cc2e46d7d0f78061a1e0651ef9dabadbd9dd897e71b0d1e1e41e8d69528d68c8a4e8c99152f50e9             3693 main/binary-arm64/Packages
+ a688fcbdd979da9ad555a247653230ddc4a2cf802903469ce1b3064ffaf119ac88824559fdd9e0d4045fe7a4979d534d88456486553ac529f1bc07a51ae102bf             1179 main/binary-arm64/Packages.gz

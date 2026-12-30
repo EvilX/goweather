@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoWeather</title>
+<meta name="description" content="Weather of your locations in the GNOME top bar, and a window that shows it. A native app for Linux.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="GoWeather">
+<meta property="og:description" content="The weather in the GNOME top bar, and a window that shows it.">
+<meta property="og:image" content="https://evilx.github.io/goweather/screenshots/window-en.png">
+<style>
+:root {
+  --bg: #fbf8f1;
+  --bg-2: #f3eee2;
+  --surface: #ffffff;
+  --text: #1c1d21;
+  --muted: #5d6170;
+  --line: rgba(28, 29, 33, .1);
+  --accent: #2f6bff;
+  --accent-2: #ff7a3c;
+  --accent-text: #ffffff;
+  --code-bg: #1d2029;
+  --code-text: #e8eaf0;
+  --code-muted: #8b91a3;
+  --shadow: 0 1px 2px rgba(20, 24, 40, .06), 0 12px 40px -8px rgba(20, 24, 40, .18);
+  --glow-1: rgba(47, 107, 255, .16);
+  --glow-2: rgba(255, 122, 60, .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1116;
+    --bg-2: #151821;
+    --surface: #1a1d26;
+    --text: #eceef3;
+    --muted: #9aa0b1;
+    --line: rgba(255, 255, 255, .09);
+    --accent: #5b8cff;
+    --accent-2: #ff925c;
+    --code-bg: #0a0c10;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 16px 48px -8px rgba(0, 0, 0, .6);
+    --glow-1: rgba(91, 140, 255, .18);
+    --glow-2: rgba(255, 146, 92, .10);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Cantarell", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+header .wrap { display: flex; align-items: center; gap: 16px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; text-decoration: none; letter-spacing: -.01em; }
+.brand img { width: 30px; height: 30px; }
+/* Link to the root site (evilx.github.io) with all projects */
+.home { font-weight: 650; letter-spacing: -.01em; text-decoration: none; color: var(--muted); transition: color .15s; }
+.home:hover { color: var(--text); }
+.crumb { color: var(--muted); opacity: .6; margin: 0 -6px; }
+nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+nav a {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 12px; border-radius: 9px;
+  text-decoration: none; font-size: 15px; color: var(--muted);
+  transition: background .15s, color .15s;
+}
+nav a:hover { background: var(--line); color: var(--text); }
+nav svg { width: 17px; height: 17px; flex: none; }
+nav a.sponsor { color: var(--text); border: 1px solid var(--line); }
+.langs { display: inline-flex; margin-left: 8px; padding: 2px; border-radius: 9px; border: 1px solid var(--line); }
+.langs button {
+  border: 0; background: none; color: var(--muted); cursor: pointer;
+  font: 600 12px/1 inherit; font-family: inherit; letter-spacing: .04em;
+  padding: 7px 8px; border-radius: 7px;
+}
+.langs button:hover { color: var(--text); }
+.langs button[aria-pressed="true"] { background: var(--line); color: var(--text); }
+nav a.sponsor svg { color: #db61a2; }
+@media (max-width: 900px) {
+  nav a span.l { display: none; }
+  nav a { padding: 8px 10px; }
+  .brand span { display: none; }
+  .langs { margin-left: 2px; }
+  .langs button { padding: 7px 6px; }
+}
+
+/* First screen */
+.hero { position: relative; overflow: hidden; padding: 88px 0 40px; text-align: center; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto; height: 640px; z-index: -1;
+  background:
+    radial-gradient(40% 50% at 30% 30%, var(--glow-1), transparent 70%),
+    radial-gradient(35% 45% at 72% 25%, var(--glow-2), transparent 70%);
+}
+.hero .icon { width: 96px; height: 96px; margin: 0 auto 24px; filter: drop-shadow(0 10px 24px rgba(47, 107, 255, .25)); }
+h1 { font-size: clamp(38px, 6vw, 64px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 18px; font-weight: 750; }
+h1 em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 0 auto 32px; }
+.cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 12px 20px; border-radius: 12px;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.btn svg { width: 19px; height: 19px; }
+.btn.primary { background: var(--accent); color: var(--accent-text); box-shadow: 0 6px 20px -6px var(--accent); }
+.btn.secondary { background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.btn:hover { transform: translateY(-1px); }
+.meta { margin-top: 18px; font-size: 14px; color: var(--muted); }
+.meta b { color: var(--text); font-weight: 600; }
+
+/* Features */
+.features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px;
+  margin: 56px 0 24px; text-align: left;
+}
+.feature { padding: 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.feature h3 { margin: 10px 0 4px; font-size: 16px; letter-spacing: -.01em; }
+.feature p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.feature .ic {
+  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+}
+.feature:nth-child(even) .ic { background: color-mix(in srgb, var(--accent-2) 16%, transparent); color: var(--accent-2); }
+.feature .ic svg { width: 20px; height: 20px; }
+
+/* Sections */
+.platform { padding: 72px 0; border-top: 1px solid var(--line); }
+.platform:nth-of-type(even) { background: var(--bg-2); }
+.platform .head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.platform .head svg { width: 30px; height: 30px; }
+h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; margin: 0; line-height: 1.15; }
+.platform .sub { color: var(--muted); margin: 0 0 32px; font-size: 17px; }
+.shot {
+  border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+  border: 1px solid var(--line); background: var(--surface);
+  margin-bottom: 36px;
+}
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; min-width: 0; }
+.step h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+.step h3 .n {
+  width: 26px; height: 26px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; font-size: 13px; font-weight: 700;
+  background: var(--accent); color: var(--accent-text);
+}
+.step p { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.step p:last-child { margin-bottom: 0; }
+.step a { color: var(--accent); text-decoration: none; }
+.step a:hover { text-decoration: underline; }
+code { font: 13.5px/1.6 ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, monospace; }
+p code, li code { background: var(--line); padding: 1px 6px; border-radius: 5px; font-size: 13px; }
+.code {
+  position: relative; background: var(--code-bg); color: var(--code-text);
+  border-radius: 11px; padding: 14px 16px; padding-right: 48px; margin: 0;
+}
+.code pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code .c { color: var(--code-muted); }
+.copy {
+  position: absolute; top: 8px; right: 8px; width: 32px; height: 32px;
+  border: 0; border-radius: 8px; cursor: pointer;
+  background: rgba(255, 255, 255, .08); color: var(--code-muted);
+  display: grid; place-items: center; transition: background .15s, color .15s;
+}
+.copy:hover { background: rgba(255, 255, 255, .16); color: var(--code-text); }
+.copy svg { width: 16px; height: 16px; }
+.copy.done { color: #5ad18a; }
+.note { font-size: 14px; color: var(--muted); margin-top: 20px; }
+.note a { color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+footer a { color: var(--muted); }
+
+/* Screenshots side by side, with a caption */
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; margin-bottom: 36px; }
+.shots figure { margin: 0; }
+.shots img { border-radius: 14px; box-shadow: var(--shadow); }
+.shots.menu { max-width: 573px; margin-left: auto; margin-right: auto; }
+.shots figcaption { margin-top: 14px; font-size: 14.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><path fill="currentColor" d="M12.5 2c-2.3 0-3.6 1.9-3.6 4.4 0 1.3.2 2.2-.5 3.4-.8 1.3-2.6 3.4-3 5.6-.2 1 .1 1.6.5 2-.4.4-1.5.6-1.7 1.4-.2 1 .9 1.4 2.3 1.8 1.2.3 2.2.9 3 1.2 1.1.4 2.1-.1 2.4-1h1.4c.3.9 1.3 1.4 2.4 1 .8-.3 1.8-.9 3-1.2 1.4-.4 2.5-.8 2.3-1.8-.2-.8-1.3-1-1.7-1.4.4-.4.7-1 .5-2-.4-2.2-2.2-4.3-3-5.6-.7-1.2-.5-2.1-.5-3.4C16.1 3.9 14.8 2 12.5 2zm-1.3 3.6c.5 0 .8.6.8 1.2 0 .3-.1.6-.2.8l-.5-.2c.1-.2.1-.4.1-.6 0-.4-.2-.6-.3-.6-.2 0-.3.3-.3.6v.3l-.5-.1V7c0-.8.4-1.4.9-1.4zm2.6 0c.6 0 1 .6 1 1.4 0 .2 0 .4-.1.6l-.5-.1c.1-.1.1-.3.1-.5 0-.4-.2-.8-.5-.8-.2 0-.4.3-.4.7v.2l-.5-.2c0-.8.4-1.3.9-1.3zm-1.4 2.3c.6 0 1.6.4 2 .6.3.1.4.3.3.5-.1.3-.9.9-1.7 1.2-.4.2-.6.2-.9.2s-.6-.2-1-.5c-.4-.3-.9-.6-1-.9 0-.2.2-.4.5-.6.6-.3 1.2-.5 1.8-.5zm-2 3.3c.7.5 1.4.9 2.2.9.9 0 1.8-.6 2.4-1 .4 1 1.2 2.5 1.3 3.9.1.7 0 1.3-.3 1.6-.2-1-.9-1.2-1.6-1-.2.8-.5 1.4-1 1.8-1 .7-2.6.6-3.4-.3-.4-.4-.7-1-.8-1.6-.6-.1-1.1.2-1.3.8-.3-.4-.4-1-.2-1.8.4-1.4 1.6-2.4 2.7-3.3z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 16 16"><path fill="currentColor" d="M4.25 2.5c-1.34 0-2.75 1.13-2.75 3 0 2.12 1.68 4.03 3.38 5.43a20.4 20.4 0 003.12 2.13 20.4 20.4 0 003.12-2.13C12.82 9.53 14.5 7.62 14.5 5.5c0-1.87-1.41-3-2.75-3-1.38 0-2.6.9-3.04 2.27a.75.75 0 01-1.42 0C6.85 3.4 5.63 2.5 4.25 2.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M16 6.5h2M12 12h6M12 15.5h6"/></g></symbol>
+  <symbol id="i-sky" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19.5a4.5 4.5 0 01-.6-8.96A5.5 5.5 0 0118 11.6a4 4 0 01-.5 7.9z"/><path d="M12 2.5v1M5 5l.8.8M19 5l-.8.8"/></g></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="home" href="../" title="EvilX — all projects">EvilX</a><span class="crumb" aria-hidden="true">/</span>
+    <a class="brand" href="#top"><img src="icon.svg" alt=""><span>GoWeather</span></a>
+    <nav>
+      <a href="https://github.com/EvilX/goweather" title="GitHub"><svg><use href="#i-github"/></svg><span class="l">GitHub</span></a>
+      <a href="#window" title="Window"><svg><use href="#i-sky"/></svg><span class="l" data-i18n="nav_window">Window</span></a>
+      <a href="#install" title="Install"><svg><use href="#i-download"/></svg><span class="l" data-i18n="nav_install">Install</span></a>
+      <a class="sponsor" href="https://github.com/sponsors/EvilX" title="Sponsor"><svg><use href="#i-heart"/></svg><span class="l" data-i18n="nav_sponsor">Sponsor</span></a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="el">EL</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <img class="icon" src="icon.svg" alt="">
+      <h1 data-i18n="h1">The weather,<br><em>shown as it is</em></h1>
+      <p class="lead" data-i18n="lead">GoWeather keeps the temperature in the GNOME top bar. Click a location, and a window opens where it rains, snows or clears up just as it does there.</p>
+      <div class="cta">
+        <a class="btn primary" href="#install"><svg><use href="#i-linux"/></svg><span data-i18n="cta_install">Install on Linux</span></a>
+        <a class="btn secondary" href="https://github.com/EvilX/goweather"><svg><use href="#i-github"/></svg><span data-i18n="cta_source">Source code</span></a>
+      </div>
+      <p class="meta"><span id="release"></span><span data-i18n="license">Free and open source · Apache 2.0</span></p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M16 6.5h2M12 12h6M12 15.5h6"/></g></svg></div>
+          <h3 data-i18n="f1">In the top bar</h3>
+          <p data-i18n="f1_t">The temperature in your default location, and a menu with up to 12 of them.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M9.3 19V5M14.6 19v-7M20 19V8"/></g></svg></div>
+          <h3 data-i18n="f2">By the hour and by the day</h3>
+          <p data-i18n="f2_t">Temperature, rain, snow and wind. Click a day to see more.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z"/></g></svg></div>
+          <h3 data-i18n="f3">Sun and moon</h3>
+          <p data-i18n="f3_t">Sunrise, sunset, moonrise, moonset and the phase of the moon.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></svg></div>
+          <h3 data-i18n="f4">Where you are</h3>
+          <p data-i18n="f4_t">One button finds your location. It is never looked up unless you press it.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0113.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.7 5.6L4 15.5M4 20v-4.5h4.5"/></g></svg></div>
+          <h3 data-i18n="f5">Always recent</h3>
+          <p data-i18n="f5_t">Updates on its own, every 30 minutes unless you choose otherwise, and after sleep. Offline, it shows the last known weather.</p>
+        </div>
+        <div class="feature">
+          <div class="ic"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17v.1"/></g></svg></div>
+          <h3 data-i18n="f6">Warnings</h3>
+          <p data-i18n="f6_t">Official ones for Europe from <a href="https://meteoalarm.org/">MeteoAlarm</a>, with a notification, and hints from the forecast everywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform" id="menu">
+    <div class="wrap">
+      <div class="head"><svg><use href="#i-bar"/></svg><h2 data-i18n="menu_h">One click away</h2></div>
+      <p class="sub" data-i18n="menu_sub">The menu shows the next hours in your default location and the weather now in all the others. A click opens the full forecast.</p>
+      <div class="shots menu">
+        <figure><img data-shot="menu" src="screenshots/menu-en.png" width="860" height="660" loading="lazy" data-i18n-alt="alt3" alt="The menu in the GNOME top bar: a forecast for 5 hours and a list of locations with their temperatures"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform" id="window">
+    <div class="wrap">
+      <div class="head"><svg><use href="#i-sky"/></svg><h2 data-i18n="win_h">A window onto the weather</h2></div>
+      <p class="sub" data-i18n="win_sub">Clouds, rain, snow, fog and lightning, the sun by day, the stars and the moon in its real phase by night. The picture moves only while the window is active.</p>
+      <div class="shots">
+        <figure><img data-shot="window" src="screenshots/window-en.png" width="1290" height="1200" loading="lazy" data-i18n-alt="alt1" alt="The window with locations on the left and the forecast over a partly cloudy sky"><figcaption data-i18n="cap1">Your locations are on the left, the first one is the default</figcaption></figure>
+        <figure><img data-shot="storm" src="screenshots/storm-en.png" width="1290" height="1200" loading="lazy" data-i18n-alt="alt2" alt="The same window in the dark style, with a thunderstorm"><figcaption data-i18n="cap2">Light and dark, as your system is set</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="platform" id="install">
+    <div class="wrap">
+      <div class="head"><svg><use href="#i-linux"/></svg><h2 data-i18n="inst_h">Install on Linux</h2></div>
+      <p class="sub" data-i18n="inst_sub">For GNOME 50 and 51, in English, Russian and Greek. Signed package repositories for x86_64 and ARM — updates arrive with your system ones.</p>
+      <div class="steps">
+        <div class="step">
+          <h3><span class="n">F</span>Fedora 45</h3>
+          <p data-i18n="fedora_t">Add the repository and install:</p>
+          <div class="code"><pre><code>sudo dnf config-manager addrepo \
+  --from-repofile=https://evilx.github.io/goweather/goweather.repo
+sudo dnf install goweather</code></pre></div>
+        </div>
+        <div class="step">
+          <h3><span class="n">U</span>Ubuntu 26.04</h3>
+          <p data-i18n="ubuntu_t">Add the signing key and the repository, then install:</p>
+          <div class="code"><pre><code>sudo install -d /etc/apt/keyrings
+curl -fsSL https://evilx.github.io/goweather/key.gpg \
+  | sudo tee /etc/apt/keyrings/goweather.gpg &gt; /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/goweather.gpg] https://evilx.github.io/goweather/deb $(. /etc/os-release &amp;&amp; echo $VERSION_CODENAME) main" \
+  | sudo tee /etc/apt/sources.list.d/goweather.list
+sudo apt update &amp;&amp; sudo apt install goweather</code></pre></div>
+        </div>
+        <div class="step">
+          <h3><span class="n">✓</span><span data-i18n="last_h">Switch it on</span></h3>
+          <p data-i18n="last_t">Log out and back in, then turn on the extension in the <b>Extensions</b> app or with a command:</p>
+          <div class="code"><pre><code>gnome-extensions enable goweather@leonid.nasedkin</code></pre></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="linux_note">Prefer a single file? RPM and DEB packages are attached to every
+        <a href="https://github.com/EvilX/goweather/releases/latest">release</a>.
+        Building from source is described in the <a href="https://github.com/EvilX/goweather#readme">README</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot_l">GoWeather · Apache License 2.0 · Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Official warnings: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a></span>
+    <span data-i18n="foot_r"><a href="https://github.com/EvilX/goweather">Source on GitHub</a> ·
+      <a href="https://github.com/EvilX/goweather/issues">Report an issue</a> ·
+      <a href="https://github.com/sponsors/EvilX">Sponsor</a></span>
+  </div>
+</footer>
+
+<script>
+// Translations. English is in the markup itself, so it also works without JS.
+var T = {
+  ru: {
+    title: 'GoWeather — погода в верхней панели GNOME',
+    desc: 'Погода ваших местоположений в верхней панели GNOME и окно, которое её показывает. Программа для Linux.',
+    nav_window: 'Окно',
+    nav_install: 'Установка',
+    nav_sponsor: 'Поддержать',
+    h1: 'Погода<br><em>как она есть</em>',
+    lead: 'GoWeather показывает температуру в верхней панели GNOME. Нажмите на местоположение, и откроется окно, где идёт дождь, падает снег или проясняется — так же, как там.',
+    cta_install: 'Установить на Linux',
+    cta_source: 'Исходный код',
+    release: 'Последний выпуск <b>%s</b> · ',
+    license: 'Бесплатно, открытый код · Apache 2.0',
+    f1: 'В верхней панели',
+    f1_t: 'Температура в местоположении по умолчанию и меню, где их может быть до 12.',
+    f2: 'По часам и по дням',
+    f2_t: 'Температура, осадки и ветер. Нажмите на день, чтобы узнать больше.',
+    f3: 'Солнце и луна',
+    f3_t: 'Восход и заход солнца и луны, фаза луны.',
+    f4: 'Где вы сейчас',
+    f4_t: 'Местоположение находит одна кнопка. Без нажатия оно не определяется.',
+    f5: 'Всегда свежая',
+    f5_t: 'Обновляется сама каждые 30 минут или как выберете, а ещё после сна. Без сети видны последние известные данные.',
+    f6: 'Предупреждения',
+    f6_t: 'Официальные для Европы от <a href="https://meteoalarm.org/">MeteoAlarm</a>, с уведомлением, и подсказки по прогнозу во всём мире.',
+    menu_h: 'Погода под рукой',
+    menu_sub: 'В меню видны ближайшие часы в местоположении по умолчанию и погода сейчас во всех остальных. Клик открывает полный прогноз.',
+    alt3: 'Меню в верхней панели GNOME: прогноз на 5 часов и список местоположений с температурой',
+    win_h: 'Окно в погоду',
+    win_sub: 'Облака, дождь, снег, туман и молнии, днём солнце, ночью звёзды и луна в её настоящей фазе. Картинка движется, только пока окно активно.',
+    alt1: 'Окно: слева местоположения, справа прогноз на фоне неба с облаками',
+    cap1: 'Слева ваши местоположения, первое — по умолчанию',
+    alt2: 'То же окно в тёмном стиле, гроза',
+    cap2: 'Светлый и тёмный стиль, как в системе',
+    inst_h: 'Установка на Linux',
+    inst_sub: 'Для GNOME 50 и 51, на английском, русском и греческом. Подписанные репозитории пакетов для x86_64 и ARM — обновления приходят вместе с системными.',
+    fedora_t: 'Подключите репозиторий и установите:',
+    ubuntu_t: 'Добавьте ключ подписи и репозиторий, затем установите:',
+    last_h: 'Включите',
+    last_t: 'Выйдите из сеанса и войдите снова, затем включите расширение в приложении <b>Расширения</b> или командой:',
+    linux_note: 'Нужен просто файл? Пакеты RPM и DEB приложены к каждому <a href="https://github.com/EvilX/goweather/releases/latest">выпуску</a>. Сборка из исходников описана в <a href="https://github.com/EvilX/goweather/blob/main/README.ru.md">README</a>.',
+    foot_l: 'GoWeather · Лицензия Apache 2.0 · Данные о погоде: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Официальные предупреждения: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a>',
+    foot_r: '<a href="https://github.com/EvilX/goweather">Исходники на GitHub</a> · <a href="https://github.com/EvilX/goweather/issues">Сообщить об ошибке</a> · <a href="https://github.com/sponsors/EvilX">Поддержать</a>',
+    copy: 'Копировать'
+  },
+  el: {
+    title: 'GoWeather — ο καιρός στην επάνω γραμμή του GNOME',
+    desc: 'Ο καιρός στις τοποθεσίες σας, στην επάνω γραμμή του GNOME, και ένα παράθυρο που τον δείχνει. Εφαρμογή για Linux.',
+    nav_window: 'Παράθυρο',
+    nav_install: 'Εγκατάσταση',
+    nav_sponsor: 'Υποστήριξη',
+    h1: 'Ο καιρός<br><em>όπως είναι</em>',
+    lead: 'Το GoWeather δείχνει τη θερμοκρασία στην επάνω γραμμή του GNOME. Πατήστε μια τοποθεσία και ανοίγει ένα παράθυρο όπου βρέχει, χιονίζει ή ξαστερώνει, όπως ακριβώς εκεί.',
+    cta_install: 'Εγκατάσταση στο Linux',
+    cta_source: 'Πηγαίος κώδικας',
+    release: 'Τελευταία έκδοση <b>%s</b> · ',
+    license: 'Δωρεάν, ανοιχτός κώδικας · Apache 2.0',
+    f1: 'Στην επάνω γραμμή',
+    f1_t: 'Η θερμοκρασία στην προεπιλεγμένη τοποθεσία και ένα μενού με έως 12 τοποθεσίες.',
+    f2: 'Ανά ώρα και ανά ημέρα',
+    f2_t: 'Θερμοκρασία, βροχή, χιόνι και άνεμος. Πατήστε μια ημέρα για περισσότερα.',
+    f3: 'Ήλιος και σελήνη',
+    f3_t: 'Ανατολή και δύση του ήλιου και της σελήνης, φάση της σελήνης.',
+    f4: 'Εκεί που βρίσκεστε',
+    f4_t: 'Ένα κουμπί βρίσκει την τοποθεσία σας. Δεν αναζητείται ποτέ αν δεν το πατήσετε.',
+    f5: 'Πάντα πρόσφατος',
+    f5_t: 'Ενημερώνεται μόνος του κάθε 30 λεπτά ή όσο συχνά επιλέξετε, και μετά την αναστολή. Χωρίς δίκτυο δείχνει τα τελευταία γνωστά δεδομένα.',
+    f6: 'Προειδοποιήσεις',
+    f6_t: 'Επίσημες για την Ευρώπη από το <a href="https://meteoalarm.org/">MeteoAlarm</a>, με ειδοποίηση, και υποδείξεις από την πρόγνωση παντού.',
+    menu_h: 'Με ένα κλικ',
+    menu_sub: 'Το μενού δείχνει τις επόμενες ώρες στην προεπιλεγμένη τοποθεσία και τον καιρό τώρα σε όλες τις άλλες. Ένα κλικ ανοίγει την πλήρη πρόγνωση.',
+    alt3: 'Το μενού στην επάνω γραμμή του GNOME: πρόγνωση 5 ωρών και λίστα τοποθεσιών με τις θερμοκρασίες τους',
+    win_h: 'Ένα παράθυρο στον καιρό',
+    win_sub: 'Σύννεφα, βροχή, χιόνι, ομίχλη και αστραπές, ο ήλιος την ημέρα, τα αστέρια και η σελήνη στην πραγματική της φάση τη νύχτα. Η εικόνα κινείται μόνο όσο το παράθυρο είναι ενεργό.',
+    alt1: 'Το παράθυρο με τις τοποθεσίες αριστερά και την πρόγνωση πάνω σε ουρανό με σύννεφα',
+    cap1: 'Αριστερά οι τοποθεσίες σας, η πρώτη είναι η προεπιλεγμένη',
+    alt2: 'Το ίδιο παράθυρο σε σκούρο στιλ, με καταιγίδα',
+    cap2: 'Ανοιχτόχρωμο και σκούρο, όπως το σύστημά σας',
+    inst_h: 'Εγκατάσταση στο Linux',
+    inst_sub: 'Για GNOME 50 και 51, στα αγγλικά, τα ρωσικά και τα ελληνικά. Υπογεγραμμένα αποθετήρια πακέτων για x86_64 και ARM — οι ενημερώσεις έρχονται μαζί με του συστήματος.',
+    fedora_t: 'Προσθέστε το αποθετήριο και εγκαταστήστε:',
+    ubuntu_t: 'Προσθέστε το κλειδί υπογραφής και το αποθετήριο και μετά εγκαταστήστε:',
+    last_h: 'Ενεργοποίηση',
+    last_t: 'Αποσυνδεθείτε και συνδεθείτε ξανά, μετά ενεργοποιήστε την επέκταση στην εφαρμογή <b>Επεκτάσεις</b> ή με μια εντολή:',
+    linux_note: 'Θέλετε απλώς ένα αρχείο; Πακέτα RPM και DEB επισυνάπτονται σε κάθε <a href="https://github.com/EvilX/goweather/releases/latest">έκδοση</a>. Η μεταγλώττιση από τον πηγαίο κώδικα περιγράφεται στο <a href="https://github.com/EvilX/goweather#readme">README</a>.',
+    foot_l: 'GoWeather · Άδεια Apache 2.0 · Δεδομένα καιρού: <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0) · Επίσημες προειδοποιήσεις: EUMETNET – <a href="https://meteoalarm.org/">MeteoAlarm</a>',
+    foot_r: '<a href="https://github.com/EvilX/goweather">Πηγαίος κώδικας στο GitHub</a> · <a href="https://github.com/EvilX/goweather/issues">Αναφορά προβλήματος</a> · <a href="https://github.com/sponsors/EvilX">Υποστήριξη</a>',
+    copy: 'Αντιγραφή'
+  }
+};
+// Screenshots exist only in English and Russian.
+var SHOTS = { ru: 'ru' };
+
+var EN = {
+  title: document.title,
+  desc: document.querySelector('meta[name=description]').content,
+  release: 'Latest release <b>%s</b> · ',
+  copy: 'Copy'
+};
+document.querySelectorAll('[data-i18n]').forEach(function (el) { EN[el.dataset.i18n] = el.innerHTML; });
+document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { EN[el.dataset.i18nAlt] = el.alt; });
+T.en = EN;
+
+function store(fn) { try { return fn(); } catch (e) { return null; } }
+
+function pickLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (T[q]) return q;
+  var saved = store(function () { return localStorage.getItem('lang'); });
+  if (T[saved]) return saved;
+  var list = navigator.languages || [navigator.language || 'en'];
+  for (var i = 0; i < list.length; i++) {
+    var code = String(list[i]).slice(0, 2).toLowerCase();
+    if (T[code]) return code;
+  }
+  return 'en';
+}
+
+var lang = 'en', tag = '';
+
+function t(key) { return (T[lang] && T[lang][key]) || EN[key]; }
+
+function apply(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = t('title');
+  document.querySelector('meta[name=description]').content = t('desc');
+  document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-alt]').forEach(function (el) { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll('[data-shot]').forEach(function (img) {
+    img.src = 'screenshots/' + img.dataset.shot + '-' + (SHOTS[l] || 'en') + '.png';
+  });
+  document.querySelectorAll('.copy').forEach(function (b) { b.title = t('copy'); b.setAttribute('aria-label', t('copy')); });
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+  });
+  document.getElementById('release').innerHTML = tag ? t('release').replace('%s', tag) : '';
+}
+
+document.querySelectorAll('.langs button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    store(function () { localStorage.setItem('lang', b.dataset.lang); });
+    var u = new URL(location.href);
+    u.searchParams.delete('lang');
+    history.replaceState(null, '', u);
+    apply(b.dataset.lang);
+  });
+});
+
+// Copy buttons on the command blocks.
+document.querySelectorAll('.code').forEach(function (block) {
+  var btn = document.createElement('button');
+  btn.className = 'copy';
+  btn.type = 'button';
+  btn.innerHTML = '<svg><use href="#i-copy"/></svg>';
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(block.querySelector('code').textContent).then(function () {
+      btn.classList.add('done');
+      btn.innerHTML = '<svg><use href="#i-check"/></svg>';
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.innerHTML = '<svg><use href="#i-copy"/></svg>';
+      }, 1600);
+    });
+  });
+  block.appendChild(btn);
+});
+
+apply(pickLang());
+
+// The latest version, shown under the buttons.
+fetch('https://api.github.com/repos/EvilX/goweather/releases/latest')
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (rel) {
+    if (!rel) return;
+    tag = String(rel.tag_name).replace(/[<>&"]/g, '');
+    apply(lang);
+  })
+  .catch(function () {});
+</script>
+</body>
+</html>
